@@ -53,6 +53,7 @@
 - [x] Validar `pnpm check`, `pnpm build` e a procedure pública `leads.submit` (gravação confirmada no banco).
 - [x] Manter o servidor de desenvolvimento ativo na porta 3000 com a apresentação em capítulos renderizando em desktop e mobile.
 - [x] Corrigir a sobreposição do rodapé fixo sobre os controles de capítulo e o aviso de rolagem em telas de até 600 px.
+- [x] Criar um vídeo curto e objetivo para cada dor da Etapa 2 (bitributação, bloqueio de contas, limite transacional, transação internacional, carência de crédito e investimentos às escuras), com legendas de impacto e reprodução automática em sequência.
 - [ ] Definir os próximos ajustes de conteúdo, prova social (logos, depoimentos, prints) e links configuráveis de WhatsApp e agendamento.
 - [ ] Preparar o payload das triagens para a futura integração com o Apollo.io.
 - [ ] Incluir no rodapé o aviso de que a atuação é de consultoria/estruturação e que as informações não constituem recomendação financeira individual.

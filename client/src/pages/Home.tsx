@@ -6,12 +6,12 @@ import { trpc } from "@/lib/trpc";
 type TriageState = { profile: string; pains: string[]; interests: string[]; name: string; company: string; phone: string; email: string; timing: string; notes: string };
 const initialTriage: TriageState = { profile: "", pains: [], interests: [], name: "", company: "", phone: "", email: "", timing: "", notes: "" };
 const pains = [
-  { id: "bitributacao", title: "Bitributação", copy: "Uma venda atravessada por descontos sucessivos antes de chegar ao caixa." },
-  { id: "bloqueio", title: "Bloqueio de contas", copy: "Um pagamento relevante retido por dias quando a operação precisa avançar." },
-  { id: "limites", title: "Limite transacional", copy: "A estrutura atual não acompanha o volume real do negócio." },
-  { id: "global", title: "Transação internacional", copy: "Rotas globais lentas, caras e sujeitas a descontos no caminho." },
-  { id: "credito", title: "Carência de crédito", copy: "Capital disponível, mas sem desenho competitivo para o projeto." },
-  { id: "escuro", title: "Investimentos às escuras", copy: "Quando o capital entra, a porta fecha e a visibilidade desaparece." },
+  { id: "bitributacao", title: "Bitributação", caption: "R$ 50 ESCORREM", video: "/videos/pain-bitributacao.mp4", copy: "Uma venda atravessada por descontos sucessivos antes de chegar ao caixa." },
+  { id: "bloqueio", title: "Bloqueio de contas", caption: "30 DIAS RETIDOS", video: "/videos/pain-bloqueio.mp4", copy: "Um pagamento relevante retido por dias quando a operação precisa avançar." },
+  { id: "limites", title: "Limite transacional", caption: "LIMITE ATINGIDO", video: "/videos/pain-limites.mp4", copy: "A estrutura atual não acompanha o volume real do negócio." },
+  { id: "global", title: "Transação internacional", caption: "−10% · −8%", video: "/videos/pain-global.mp4", copy: "Rotas globais lentas, caras e sujeitas a descontos no caminho." },
+  { id: "credito", title: "Carência de crédito", caption: "CRÉDITO EM ANÁLISE", video: "/videos/pain-credito.mp4", copy: "Capital disponível, mas sem desenho competitivo para o projeto." },
+  { id: "escuro", title: "Investimentos às escuras", caption: "+0,5% AO MÊS", video: "/videos/pain-escuro.mp4", copy: "Quando o capital entra, a porta fecha e a visibilidade desaparece." },
 ];
 const interests = [
   { id: "defi", title: "DeFi sem custódia", icon: LockKeyhole },
@@ -56,6 +56,8 @@ export default function Home() {
   const [activeLayer, setActiveLayer] = useState("01");
   const leadMutation = trpc.leads.submit.useMutation();
   const stageRef = useRef<HTMLElement | null>(null);
+  const sceneRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const [reducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     const root = stageRef.current;
@@ -70,6 +72,29 @@ export default function Home() {
     const interval = window.setInterval(() => setClockTimes(getClockTimes()), 30000);
     return () => window.clearInterval(interval);
   }, []);
+
+  // Reproduz somente a cena da fricção selecionada, e apenas com a Etapa 2 na tela.
+  useEffect(() => {
+    pains.forEach(pain => {
+      const scene = sceneRefs.current[pain.id];
+      if (!scene) return;
+      if (pain.id === activePain && active === 1 && !reducedMotion) {
+        scene.currentTime = 0;
+        scene.play().catch(() => undefined);
+      } else {
+        scene.pause();
+      }
+    });
+  }, [activePain, active, reducedMotion]);
+
+  // Alterna as dores automaticamente ao fim de cada ciclo de vídeo.
+  useEffect(() => {
+    if (active !== 1 || reducedMotion) return;
+    const timer = window.setTimeout(() => {
+      setActivePain(current => pains[(pains.findIndex(pain => pain.id === current) + 1) % pains.length].id);
+    }, 6500);
+    return () => window.clearTimeout(timer);
+  }, [active, activePain, reducedMotion]);
 
   const summary = useMemo(() => ({
     profile: triage.profile || "não informado",
@@ -120,7 +145,11 @@ export default function Home() {
       </article>
 
       <article id="chapter-1" data-chapter="1" className="chapter chapter-friction">
-        <div className="chapter-inner two-col align-center"><div className="chapter-copy"><div className="chapter-kicker">ETAPA 02 / TRADICIONAL</div><h2>Quando o dinheiro<br />encontra <span>barreiras.</span></h2><p>Selecione uma fricção e veja como ela aparece na operação tradicional. Depois, a Cadach desenha uma rota mais clara para o próximo movimento.</p><button className="text-cta" onClick={openTriage}>Mapear minha fricção <ArrowRight size={15} /></button></div><div className="friction-screen"><div className="screen-top"><span>OPERAÇÃO / SITUAÇÃO</span><b>EXIGE ANÁLISE</b></div><div className="friction-scene-panel">{activePain === "global" ? <video key={activePain} src="/global-transfer-stall.mp4" autoPlay loop muted playsInline preload="auto" aria-label="Animação de transação internacional lenta" /> : <div className={`friction-animation scene-${activePain}`}><span className="scene-glow" /><span className="scene-core" /><span className="scene-track track-one" /><span className="scene-track track-two" /><span className="scene-alert">{activePain === "bloqueio" ? "30 DIAS RETIDOS" : activePain === "limites" ? "LIMITE ATINGIDO" : activePain === "credito" ? "CRÉDITO EM ANÁLISE" : activePain === "escuro" ? "+0,5% AO MÊS" : "R$ 50 ESCORREM"}</span>{activePain === "bitributacao" && <><span className="scene-money">R$ 1.000</span><span className="scene-leak">− R$ 50</span><span className="scene-pocket">R$ 950</span><span className="scene-tax-stamp">IMPOSTO · R$ 1.000</span></>}{activePain === "bloqueio" && <span className="scene-lock-copy">PAGAMENTO ALTO · BANCO EM ANÁLISE</span>}{activePain === "global" && <span className="scene-global-deductions">−10% &nbsp; −8%</span>}{activePain === "escuro" && <><span className="scene-door">ACESSO ENCERRADO</span><span className="scene-boxes">▣ &nbsp; ▣ &nbsp; ▣</span></>}</div>}</div><div className="screen-title"><span>fricção selecionada</span><strong>{activePainData.title}</strong></div><div className="screen-bars">{pains.map((pain, index) => <button className={`pain-select ${activePain === pain.id ? "active" : ""}`} onClick={() => setActivePain(pain.id)} key={pain.id}><span>{pain.title}</span><i style={{ width: `${28 + index * 11}%` }} /></button>)}</div><div className="screen-foot"><span>BR</span><span>GLOBAL</span><small>— clique para explorar</small></div></div></div>
+        <div className="chapter-inner two-col align-center"><div className="chapter-copy"><div className="chapter-kicker">ETAPA 02 / TRADICIONAL</div><h2>Quando o dinheiro<br />encontra <span>barreiras.</span></h2><p>Selecione uma fricção e veja como ela aparece na operação tradicional. Depois, a Cadach desenha uma rota mais clara para o próximo movimento.</p><button className="text-cta" onClick={openTriage}>Mapear minha fricção <ArrowRight size={15} /></button></div><div className="friction-screen"><div className="screen-top"><span>OPERAÇÃO / SITUAÇÃO</span><b>EXIGE ANÁLISE</b></div><div className="friction-scene-panel" role="img" aria-label={`Cena da fricção: ${activePainData.title}`}>
+              {pains.map(pain => <video key={pain.id} ref={element => { sceneRefs.current[pain.id] = element; }} className={`scene-video ${activePain === pain.id ? "active" : ""}`} src={pain.video} muted loop playsInline preload="metadata" aria-hidden="true" />)}
+              <span className="scene-caption">{activePainData.caption}</span>
+              <span key={activePain} className="scene-progress" aria-hidden="true" />
+            </div><div className="screen-title"><span>fricção selecionada</span><strong>{activePainData.title}</strong></div><div className="screen-bars">{pains.map((pain, index) => <button className={`pain-select ${activePain === pain.id ? "active" : ""}`} onClick={() => setActivePain(pain.id)} key={pain.id}><span>{pain.title}</span><i style={{ width: `${28 + index * 11}%` }} /></button>)}</div><div className="screen-foot"><span>BR</span><span>GLOBAL</span><small>— reprodução automática · clique para trocar</small></div></div></div>
       </article>
 
       <article id="chapter-2" data-chapter="2" className="chapter chapter-structure">

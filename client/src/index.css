@@ -34,8 +34,14 @@ h1, h2, h3, p { margin-top: 0; } h1, h2 { font-weight: 500; letter-spacing: -.06
 
 /* Cenas audiovisuais da tela de fricções */
 .friction-screen { min-height: 520px; }
-.friction-scene-panel { height: 168px; position: relative; overflow: hidden; margin: 22px 0 18px; border: 1px solid rgba(103,216,228,.18); background: #020b0e; }
+.friction-scene-panel { height: 196px; position: relative; overflow: hidden; margin: 22px 0 18px; border: 1px solid rgba(103,216,228,.18); background: #020b0e; }
 .friction-scene-panel video { width: 100%; height: 100%; display: block; object-fit: cover; filter: saturate(.78) contrast(1.08) brightness(.82); }
+.friction-scene-panel .scene-video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.friction-scene-panel .scene-video.active { opacity: 1; }
+.scene-caption { position: absolute; z-index: 3; top: 10px; right: 11px; padding: 4px 8px; color: #ffcc75; font-size: 7px; font-weight: 700; letter-spacing: .16em; background: rgba(2,10,13,.6); border: 1px solid rgba(255,204,117,.34); }
+.scene-progress { position: absolute; z-index: 3; left: 0; bottom: 0; height: 2px; width: 0; background: #67d8e4; box-shadow: 0 0 12px rgba(103,216,228,.7); animation: scene-progress 6.5s linear forwards; }
+@keyframes scene-progress { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .scene-progress { display: none; } }
 .friction-animation { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(32,139,150,.18), transparent 45%); }
 .friction-animation::before, .friction-animation::after { content: ''; position: absolute; left: -10%; right: -10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(103,216,228,.7), transparent); animation: scene-scan 2.8s linear infinite; }
 .friction-animation::before { top: 38%; }.friction-animation::after { top: 62%; animation-delay: -1.2s; opacity: .45; }
@@ -49,7 +55,16 @@ h1, h2, h3, p { margin-top: 0; } h1, h2 { font-weight: 500; letter-spacing: -.06
 @keyframes scene-pulse { 0%,100% { transform: scale(.8); opacity: .55; } 50% { transform: scale(1.28); opacity: 1; } } @keyframes scene-flow { from { transform: translateX(-55%); opacity: 0; } 25% { opacity: 1; } to { transform: translateX(55%); opacity: 0; } } @keyframes scene-scan { from { transform: translateY(-60px); opacity: 0; } 30%,70% { opacity: 1; } to { transform: translateY(60px); opacity: 0; } } @keyframes alert-blink { 0%,100% { opacity: .48; } 50% { opacity: 1; } } @keyframes limit-shake { 0%,100% { transform: translateX(0) rotate(45deg); } 25% { transform: translateX(-5px) rotate(45deg); } 75% { transform: translateX(5px) rotate(45deg); } } @keyframes credit-rise { 0%,100% { transform: translateY(11px); } 50% { transform: translateY(-12px); } }
 .screen-title { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 16px; }.screen-title span { color: #628b91; text-transform: uppercase; font-size: 7px; letter-spacing: .15em; }.screen-title strong { font-size: 19px; }
 .screen-bars { gap: 5px; }.pain-select { width: 100%; display: grid; grid-template-columns: 125px 1fr; align-items: center; gap: 10px; border: 0; padding: 3px 0; background: transparent; color: #6e9297; cursor: pointer; text-align: left; font-size: 8px; }.pain-select i { display: block; height: 4px; background: linear-gradient(90deg, rgba(103,216,228,.25), rgba(103,216,228,.04)); transition: .25s; }.pain-select.active { color: #d3f1f3; }.pain-select.active i { background: linear-gradient(90deg, #67d8e4, rgba(103,216,228,.12)); box-shadow: 0 0 10px rgba(103,216,228,.3); }
-@media (max-width: 600px) { .friction-screen { min-height: 510px; }.friction-scene-panel { height: 145px; }.pain-select { grid-template-columns: 105px 1fr; }.screen-title strong { font-size: 17px; } }
+@media (max-width: 600px) {
+  .friction-screen { min-height: 0; padding: 14px; }
+  .friction-scene-panel { height: 128px; margin: 14px 0 12px; }
+  .screen-title { margin: 2px 0 10px; }
+  .screen-title strong { font-size: 16px; }
+  .screen-bars { gap: 3px; }
+  .pain-select { grid-template-columns: 105px 1fr; }
+  .screen-foot { margin-top: 12px; }
+  .screen-foot small { display: none; }
+}
 
 /* Camada estratégica e cenas narrativas do novo briefing */
 .team-link { display: inline-flex; align-items: center; gap: 5px; color: #a9dfe4; border: 1px solid rgba(103,216,228,.32); padding: 8px 10px; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; transition: .2s; margin-left: auto; margin-right: 18px; }
