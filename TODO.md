@@ -1,0 +1,47 @@
+# TODO — Cadach Consultoria DeFi
+
+## Entregar uma landing page institucional premium e responsiva
+
+- A página deve comunicar autoridade, posicionamento e confiança para empresas e investidores.
+- A identidade deve reutilizar a logo enviada, com cores sofisticadas e assinatura ciano da marca.
+- A experiência deve ser futurista sem exageros, com transições suaves, microinterações discretas e boa leitura em desktop e mobile.
+- A navegação deve levar o visitante por posicionamento, dores, soluções, prova social, triagem e contato.
+
+## Apresentar as dores que a Cadach atende
+
+- Destacar bitributação, bloqueio de contas, limites transacionais, operação global e carência de crédito.
+- Explicar cada dor em linguagem consultiva, sem promessas de resultado ou aconselhamento financeiro personalizado.
+
+## Apresentar serviços e diferenciais
+
+- Exibir gestão de investimentos DeFi sem custódia.
+- Exibir contas com altos limites de transação e contas em bancos DeFi no Brasil e no exterior.
+- Exibir opções para necessidades de conta SWIFT e IBAN.
+- Exibir parceria com estrategistas de alavancagem patrimonial.
+- Exibir crédito com melhores taxas no Brasil e no Paraguai como solução a ser analisada conforme perfil.
+- Exibir estruturação de conta escrow.
+- Reforçar discrição, inteligência estratégica, ausência de custódia dos ativos e atuação sob análise de perfil.
+
+## Incluir prova social editável
+
+- Criar espaço para logos de parceiros e clientes.
+- Criar espaço para comentários e depoimentos.
+- Criar espaço para prints de resultados autorizados, com placeholders claramente identificados para substituição.
+
+## Implementar a triagem estratégica
+
+- Permitir marcar perfil do visitante: empresa, investidor ou ambos.
+- Permitir selecionar múltiplas dores e carências do setor.
+- Permitir selecionar múltiplas soluções de interesse.
+- Coletar nome, empresa, WhatsApp, e-mail e melhor janela de contato antes do encaminhamento.
+- Exibir resumo da triagem concluída.
+- Oferecer CTA para WhatsApp e opção de marcar horário com a equipe.
+- Persistir as respostas em uma procedure pública quando o banco estiver disponível.
+- Manter o payload preparado para integração futura com Apollo.io sem inventar credenciais.
+
+## Fechar com contato e responsabilidade
+
+- Incluir CTA final para diagnóstico estratégico.
+- Incluir link de WhatsApp configurável e link de agendamento configurável.
+- Incluir aviso de que a Cadach atua como consultoria/estruturação e que informações não constituem recomendação financeira individual.
+- Incluir links de privacidade e contato no rodapé.
