@@ -98,7 +98,7 @@ export default function Home() {
       <nav className={`chapter-menu ${menuOpen ? "open" : ""}`}>
         <a className="menu-feature" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => { setMenuOpen(false); setContactOpen(false); }}>
           <span className="menu-feature-icon"><PieChart size={15} /></span>
-          <span className="menu-feature-copy"><b>Análise de carteira</b><small>Analisamos e entregamos um diagnóstico de como está o rendimento da sua carteira.</small></span>
+          <span className="menu-feature-copy"><b>Análise de carteira</b><small>Analisamos e entregamos um diagnóstico de como está sua performance.</small></span>
           <ArrowUpRight size={14} className="menu-feature-arrow" />
         </a>
         <span className="menu-divider" />
