@@ -121,3 +121,13 @@ h1, h2, h3, p { margin-top: 0; } h1, h2 { font-weight: 500; letter-spacing: -.06
 
 .next-inner > .chapter-cta { margin-top: 16px; }
 @media (max-width: 600px) { .next-inner > .chapter-cta { margin-top: 12px; } }
+
+/* Mobile: o rodapé fixo se sobrepunha aos controles de capítulo, ao aviso de rolagem
+   e ao botão do WhatsApp. Mantém apenas a linha institucional, abaixo dos controles. */
+@media (max-width: 600px) {
+  .immersive-footer { left: 14px; right: 74px; bottom: 6px; flex-wrap: nowrap; gap: 8px; font-size: 6.5px; letter-spacing: .1em; }
+  .immersive-footer > span:first-child,
+  .immersive-footer .footer-contacts { display: none; }
+  .chapter-controls { bottom: 24px; }
+  .bottom-prompt { bottom: 72px; }
+}

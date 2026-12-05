@@ -45,3 +45,14 @@
 - Incluir link de WhatsApp configurável e link de agendamento configurável.
 - Incluir aviso de que a Cadach atua como consultoria/estruturação e que informações não constituem recomendação financeira individual.
 - Incluir links de privacidade e contato no rodapé.
+
+## Estado da continuação no ambiente Manus
+
+- [x] Importar a branch `main` do repositório `cadachdefi/SITE-COMERCIAL-CADACH-APRESENTA-AO-` para o ambiente de projeto, mantendo React/TypeScript/Vite com backend Express/tRPC e Drizzle.
+- [x] Aplicar as migrações do Drizzle e confirmar a tabela `strategic_leads` no banco gerenciado.
+- [x] Validar `pnpm check`, `pnpm build` e a procedure pública `leads.submit` (gravação confirmada no banco).
+- [x] Manter o servidor de desenvolvimento ativo na porta 3000 com a apresentação em capítulos renderizando em desktop e mobile.
+- [x] Corrigir a sobreposição do rodapé fixo sobre os controles de capítulo e o aviso de rolagem em telas de até 600 px.
+- [ ] Definir os próximos ajustes de conteúdo, prova social (logos, depoimentos, prints) e links configuráveis de WhatsApp e agendamento.
+- [ ] Preparar o payload das triagens para a futura integração com o Apollo.io.
+- [ ] Incluir no rodapé o aviso de que a atuação é de consultoria/estruturação e que as informações não constituem recomendação financeira individual.
