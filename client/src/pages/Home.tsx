@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Globe2, Instagram, LockKeyhole, Mail, Menu, MessageCircle, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Globe2, Instagram, LockKeyhole, Mail, Menu, MessageCircle, PieChart, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
 import FrictionStage from "@/components/FrictionStage";
@@ -96,6 +96,12 @@ export default function Home() {
       <div className="chapter-status"><span>CADACH / INFRAESTRUTURA FINANCEIRA PRIVADA</span><strong>0{active + 1} <b>/</b> 05</strong></div>
       <button className="immersive-menu" onClick={() => { setMenuOpen(current => !current); setContactOpen(false); }} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
       <nav className={`chapter-menu ${menuOpen ? "open" : ""}`}>
+        <a className="menu-feature" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => { setMenuOpen(false); setContactOpen(false); }}>
+          <span className="menu-feature-icon"><PieChart size={15} /></span>
+          <span className="menu-feature-copy"><b>Análise de carteira</b><small>Analisamos e entregamos um diagnóstico de como está o rendimento da sua carteira.</small></span>
+          <ArrowUpRight size={14} className="menu-feature-arrow" />
+        </a>
+        <span className="menu-divider" />
         <div className="menu-utility">
           <a href="https://app.apollo.io/" target="_blank" rel="noreferrer"><ArrowUpRight size={14} /><span>Área da equipe</span></a>
           <button onClick={() => setContactOpen(current => !current)} aria-expanded={contactOpen}><MessageCircle size={14} /><span>Contatos</span><ChevronDown size={13} className={contactOpen ? "rotated" : ""} /></button>
