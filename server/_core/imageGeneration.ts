@@ -15,7 +15,7 @@
  *     }]
  *   });
  */
-import { storagePutPublic } from "../storage";
+import { storagePut } from "../storage";
 import { ENV } from "./env";
 
 // Default model for generated sites. "MODEL_GPT_IMAGE_2" is the forge images.v1
@@ -103,7 +103,7 @@ export async function generateImage(
   }
 
   // Save to S3
-  const { url } = await storagePutPublic(
+  const { url } = await storagePut(
     `generated/${Date.now()}.png`,
     buffer,
     result.image.mimeType
