@@ -2,17 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Globe2, Instagram, LockKeyhole, Mail, Menu, MessageCircle, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import FrictionStage from "@/components/FrictionStage";
+import { frictionPains as pains } from "@/data/frictionPains";
 
 type TriageState = { profile: string; pains: string[]; interests: string[]; name: string; company: string; phone: string; email: string; timing: string; notes: string };
 const initialTriage: TriageState = { profile: "", pains: [], interests: [], name: "", company: "", phone: "", email: "", timing: "", notes: "" };
-const pains = [
-  { id: "bitributacao", title: "Bitributação", caption: "R$ 50 ESCORREM", video: "/videos/pain-bitributacao.mp4", copy: "Uma venda atravessada por descontos sucessivos antes de chegar ao caixa." },
-  { id: "bloqueio", title: "Bloqueio de contas", caption: "30 DIAS RETIDOS", video: "/videos/pain-bloqueio.mp4", copy: "Um pagamento relevante retido por dias quando a operação precisa avançar." },
-  { id: "limites", title: "Limite transacional", caption: "LIMITE ATINGIDO", video: "/videos/pain-limites.mp4", copy: "A estrutura atual não acompanha o volume real do negócio." },
-  { id: "global", title: "Transação internacional", caption: "−10% · −8%", video: "/videos/pain-global.mp4", copy: "Rotas globais lentas, caras e sujeitas a descontos no caminho." },
-  { id: "credito", title: "Carência de crédito", caption: "CRÉDITO EM ANÁLISE", video: "/videos/pain-credito.mp4", copy: "Capital disponível, mas sem desenho competitivo para o projeto." },
-  { id: "escuro", title: "Investimentos às escuras", caption: "+0,5% AO MÊS", video: "/videos/pain-escuro.mp4", copy: "Quando o capital entra, a porta fecha e a visibilidade desaparece." },
-];
 const interests = [
   { id: "defi", title: "DeFi sem custódia", icon: LockKeyhole },
   { id: "global-account", title: "Contas globais / IBAN / SWIFT", icon: Globe2 },
@@ -51,13 +45,10 @@ export default function Home() {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [triage, setTriage] = useState<TriageState>(initialTriage);
-  const [activePain, setActivePain] = useState("bitributacao");
   const [clockTimes, setClockTimes] = useState(getClockTimes);
   const [activeLayer, setActiveLayer] = useState("01");
   const leadMutation = trpc.leads.submit.useMutation();
   const stageRef = useRef<HTMLElement | null>(null);
-  const sceneRefs = useRef<Record<string, HTMLVideoElement | null>>({});
-  const [reducedMotion] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     const root = stageRef.current;
@@ -73,38 +64,19 @@ export default function Home() {
     return () => window.clearInterval(interval);
   }, []);
 
-  // Reproduz somente a cena da fricção selecionada, e apenas com a Etapa 2 na tela.
-  useEffect(() => {
-    pains.forEach(pain => {
-      const scene = sceneRefs.current[pain.id];
-      if (!scene) return;
-      if (pain.id === activePain && active === 1 && !reducedMotion) {
-        scene.currentTime = 0;
-        scene.play().catch(() => undefined);
-      } else {
-        scene.pause();
-      }
-    });
-  }, [activePain, active, reducedMotion]);
-
-  // Alterna as dores automaticamente ao fim de cada ciclo de vídeo.
-  useEffect(() => {
-    if (active !== 1 || reducedMotion) return;
-    const timer = window.setTimeout(() => {
-      setActivePain(current => pains[(pains.findIndex(pain => pain.id === current) + 1) % pains.length].id);
-    }, 6500);
-    return () => window.clearTimeout(timer);
-  }, [active, activePain, reducedMotion]);
-
   const summary = useMemo(() => ({
     profile: triage.profile || "não informado",
     pains: pains.filter(item => triage.pains.includes(item.id)).map(item => item.title).join(", ") || "a definir",
     interests: interests.filter(item => triage.interests.includes(item.id)).map(item => item.title).join(", ") || "a definir",
   }), [triage]);
-  const activePainData = pains.find(item => item.id === activePain) ?? pains[0];
   const whatsappLink = useMemo(() => `https://wa.me/?text=${encodeURIComponent(`Olá, equipe Cadach. Concluí a triagem estratégica. Perfil: ${summary.profile}. Dores: ${summary.pains}. Soluções de interesse: ${summary.interests}. Meu nome: ${triage.name || "não informado"}. Empresa: ${triage.company || "não informada"}.`)}`, [summary, triage]);
   const update = <K extends keyof TriageState>(key: K, value: TriageState[K]) => setTriage(current => ({ ...current, [key]: value }));
-  const openTriage = () => { setTriageOpen(true); setSubmitted(false); setStep(1); };
+  const openTriage = (preselected: string[] = []) => {
+    setTriageOpen(true);
+    setSubmitted(false);
+    setStep(1);
+    if (preselected.length) setTriage(current => ({ ...current, pains: preselected }));
+  };
   const goNext = () => {
     if (step === 1 && !triage.profile) return toast.error("Escolha o perfil que representa sua operação.");
     if (step === 2 && !triage.pains.length) return toast.error("Selecione pelo menos uma fricção.");
@@ -138,18 +110,14 @@ export default function Home() {
     <section ref={stageRef} className="chapter-stage" aria-label="Apresentação Cadach">
       <article id="chapter-0" data-chapter="0" className="chapter chapter-hero">
         <div className="chapter-inner two-col">
-          <div className="chapter-copy hero-copy-new"><div className="micro-label"><span /> CADACH / INFRAESTRUTURA FINANCEIRA PRIVADA</div><h1>A estrutura que<br /><span>conecta</span> mundos.</h1><p>Do capital à operação. Do Brasil ao global. A Cadach organiza o caminho quando o sistema convencional já não acompanha a sua realidade.</p><button className="chapter-cta" onClick={openTriage}>Explorar sua estrutura <ArrowDown size={16} /></button></div>
+          <div className="chapter-copy hero-copy-new"><div className="micro-label"><span /> CADACH / INFRAESTRUTURA FINANCEIRA PRIVADA</div><h1>A estrutura que<br /><span>conecta</span> mundos.</h1><p>Do capital à operação. Do Brasil ao global. A Cadach organiza o caminho quando o sistema convencional já não acompanha a sua realidade.</p><button className="chapter-cta" onClick={() => openTriage()}>Explorar sua estrutura <ArrowDown size={16} /></button></div>
           <div className="hero-object"><div className="object-halo halo-one" /><div className="object-halo halo-two" /><img className="hero-logo-original" src="/CADACH01.png" alt="Cadach Consultoria DeFi" /></div>
         </div>
         <div className="bottom-prompt"><span>DESÇA PARA EXPLORAR</span><ArrowDown size={15} /></div>
       </article>
 
-      <article id="chapter-1" data-chapter="1" className="chapter chapter-friction">
-        <div className="chapter-inner two-col align-center"><div className="chapter-copy"><div className="chapter-kicker">ETAPA 02 / TRADICIONAL</div><h2>Quando o dinheiro<br />encontra <span>barreiras.</span></h2><p>Selecione uma fricção e veja como ela aparece na operação tradicional. Depois, a Cadach desenha uma rota mais clara para o próximo movimento.</p><button className="text-cta" onClick={openTriage}>Mapear minha fricção <ArrowRight size={15} /></button></div><div className="friction-screen"><div className="screen-top"><span>OPERAÇÃO / SITUAÇÃO</span><b>EXIGE ANÁLISE</b></div><div className="friction-scene-panel" role="img" aria-label={`Cena da fricção: ${activePainData.title}`}>
-              {pains.map(pain => <video key={pain.id} ref={element => { sceneRefs.current[pain.id] = element; }} className={`scene-video ${activePain === pain.id ? "active" : ""}`} src={pain.video} muted loop playsInline preload="metadata" aria-hidden="true" />)}
-              <span className="scene-caption">{activePainData.caption}</span>
-              <span key={activePain} className="scene-progress" aria-hidden="true" />
-            </div><div className="screen-title"><span>fricção selecionada</span><strong>{activePainData.title}</strong></div><div className="screen-bars">{pains.map((pain, index) => <button className={`pain-select ${activePain === pain.id ? "active" : ""}`} onClick={() => setActivePain(pain.id)} key={pain.id}><span>{pain.title}</span><i style={{ width: `${28 + index * 11}%` }} /></button>)}</div><div className="screen-foot"><span>BR</span><span>GLOBAL</span><small>— reprodução automática · clique para trocar</small></div></div></div>
+      <article id="chapter-1" data-chapter="1" className="chapter chapter-friction2">
+        <FrictionStage onStartTriage={openTriage} />
       </article>
 
       <article id="chapter-2" data-chapter="2" className="chapter chapter-structure">
@@ -160,7 +128,7 @@ export default function Home() {
         <div className="chapter-inner two-col align-center"><div className="movement-map"><div className="movement-film"><video src="/global-connected-globe.mp4" autoPlay loop muted playsInline preload="auto" aria-label="Celular conectado ao mundo e globo blockchain girando" /></div><div className="map-grid" /><div className="map-node node-br"><span>BR</span><i /></div><div className="map-node node-global"><span>WORLD</span><i /></div><svg viewBox="0 0 600 420" aria-hidden="true"><path d="M115 225 C190 90, 287 350, 465 148" /><path d="M115 225 C245 245, 300 120, 465 148" /></svg><div className="map-coordinates">23° 33' S<br />46° 38' W</div></div><div className="chapter-copy"><div className="chapter-kicker">ETAPA 04 / O MOVIMENTO</div><h2>Capital em<br /><span>movimento.</span><br />Com clareza.</h2><p>Uma operação mais fluida nasce quando contas, crédito, estratégia patrimonial e governança conversam entre si.</p><div className="time-strip">{clockTimes.map(zone => <span key={zone.timeZone}>{zone.label}<b>{zone.time}</b></span>)}</div></div></div>
       </article>
 
-      <article id="chapter-4" data-chapter="4" className="chapter chapter-next"><div className="chapter-inner next-inner"><div className="chapter-kicker">ETAPA 05 / O PRÓXIMO PASSO</div><h2>Seu negócio merece<br /><span>uma infraestrutura à altura dos seus objetivos.</span></h2><div className="cta-message"><p><strong>Seu negócio merece uma infraestrutura, não um improviso.</strong></p><p>A Cadach vai além da consultoria tradicional. Desenvolvemos e estruturamos ecossistemas financeiros sob medida, alinhados às necessidades de cada negócio, conectando operações, capital e soluções estratégicas às oportunidades do mercado global.</p><p>Somos a ponte entre o seu negócio e uma infraestrutura financeira sem fronteiras, com autonomia, transparência e controle. <strong>A custódia dos recursos permanece sempre sob responsabilidade do próprio titular.</strong></p><p>Vamos desenhar a estrutura certa para o próximo estágio do seu negócio?</p><p><strong>Entre em contato com a Cadach.</strong><br />Nossa equipe retornará em até 24 horas.</p></div><button className="chapter-cta bright" onClick={openTriage}>Iniciar triagem estratégica <ArrowRight size={16} /></button><div className="next-foot"><span><ShieldCheck size={14} /> SEM CUSTÓDIA DOS ATIVOS</span><span><Clock3 size={14} /> 03 MINUTOS</span><span><Globe2 size={14} /> BRASIL + GLOBAL</span></div><div className="partner-block"><span className="partner-label">PARCEIROS DO ECOSSISTEMA</span><div className="partner-list"><b>BIB Capital</b><b>Capital Invest</b><b>Ether Global</b><b>Divipay</b><b>B&amp;K PAY</b></div></div><div className="legal-company"><strong>CADACH CONSULTORIA LTDA</strong><span>CNPJ 56.419.169/0001-35</span></div><div className="contact-block"><span className="partner-label">CONTATOS</span><div><a href="mailto:contato@cadach.com.br"><Mail size={16} /> contato@cadach.com.br</a><a href="https://www.instagram.com/cadach.defi/" target="_blank" rel="noreferrer"><Instagram size={17} /> @cadach.defi</a><a href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a></div></div></div><div className="next-orbit orbit-large" /><div className="next-orbit orbit-small" /></article>
+      <article id="chapter-4" data-chapter="4" className="chapter chapter-next"><div className="chapter-inner next-inner"><div className="chapter-kicker">ETAPA 05 / O PRÓXIMO PASSO</div><h2>Seu negócio merece<br /><span>uma infraestrutura à altura dos seus objetivos.</span></h2><div className="cta-message"><p><strong>Seu negócio merece uma infraestrutura, não um improviso.</strong></p><p>A Cadach vai além da consultoria tradicional. Desenvolvemos e estruturamos ecossistemas financeiros sob medida, alinhados às necessidades de cada negócio, conectando operações, capital e soluções estratégicas às oportunidades do mercado global.</p><p>Somos a ponte entre o seu negócio e uma infraestrutura financeira sem fronteiras, com autonomia, transparência e controle. <strong>A custódia dos recursos permanece sempre sob responsabilidade do próprio titular.</strong></p><p>Vamos desenhar a estrutura certa para o próximo estágio do seu negócio?</p><p><strong>Entre em contato com a Cadach.</strong><br />Nossa equipe retornará em até 24 horas.</p></div><button className="chapter-cta bright" onClick={() => openTriage()}>Iniciar triagem estratégica <ArrowRight size={16} /></button><div className="next-foot"><span><ShieldCheck size={14} /> SEM CUSTÓDIA DOS ATIVOS</span><span><Clock3 size={14} /> 03 MINUTOS</span><span><Globe2 size={14} /> BRASIL + GLOBAL</span></div><div className="partner-block"><span className="partner-label">PARCEIROS DO ECOSSISTEMA</span><div className="partner-list"><b>BIB Capital</b><b>Capital Invest</b><b>Ether Global</b><b>Divipay</b><b>B&amp;K PAY</b></div></div><div className="legal-company"><strong>CADACH CONSULTORIA LTDA</strong><span>CNPJ 56.419.169/0001-35</span></div><div className="contact-block"><span className="partner-label">CONTATOS</span><div><a href="mailto:contato@cadach.com.br"><Mail size={16} /> contato@cadach.com.br</a><a href="https://www.instagram.com/cadach.defi/" target="_blank" rel="noreferrer"><Instagram size={17} /> @cadach.defi</a><a href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a></div></div></div><div className="next-orbit orbit-large" /><div className="next-orbit orbit-small" /></article>
     </section>
 
     <div className="chapter-controls"><button onClick={() => scrollToChapter(Math.max(0, active - 1))} disabled={active === 0} aria-label="Capítulo anterior"><ArrowLeft size={17} /></button><span>DESLIZE PARA NAVEGAR</span><button onClick={() => scrollToChapter(Math.min(chapters.length - 1, active + 1))} disabled={active === chapters.length - 1} aria-label="Próximo capítulo"><ArrowRight size={17} /></button></div>

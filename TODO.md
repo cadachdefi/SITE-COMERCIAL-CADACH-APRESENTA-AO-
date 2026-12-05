@@ -53,6 +53,9 @@
 - [x] Validar `pnpm check`, `pnpm build` e a procedure pública `leads.submit` (gravação confirmada no banco).
 - [x] Manter o servidor de desenvolvimento ativo na porta 3000 com a apresentação em capítulos renderizando em desktop e mobile.
 - [x] Corrigir a sobreposição do rodapé fixo sobre os controles de capítulo e o aviso de rolagem em telas de até 600 px.
+- [x] Reconstruir a Etapa 02 como um diagnóstico de fricção: uma dor por vez em tela cheia, título que nomeia a perda, custo em destaque com aviso de valor ilustrativo, frase de consequência e botão de reconhecimento ("isso acontece comigo").
+- [x] Rotacionar as dores automaticamente até a primeira interação, com barra de progresso por item, e pausar a troca quando o visitante escolhe uma dor ou marca uma fricção.
+- [x] Medidor de fricções reconhecidas com veredito progressivo e CTA que abre a triagem já com as dores marcadas na Etapa 02.
 - [x] Criar um vídeo curto e objetivo para cada dor da Etapa 2 (bitributação, bloqueio de contas, limite transacional, transação internacional, carência de crédito e investimentos às escuras), com legendas de impacto e reprodução automática em sequência.
 - [ ] Definir os próximos ajustes de conteúdo, prova social (logos, depoimentos, prints) e links configuráveis de WhatsApp e agendamento.
 - [ ] Preparar o payload das triagens para a futura integração com o Apollo.io.
