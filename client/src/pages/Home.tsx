@@ -1,8 +1,28 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Globe2, Instagram, LockKeyhole, Mail, Menu, MessageCircle, PieChart, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Clock3,
+  EyeOff,
+  Globe2,
+  HandCoins,
+  Instagram,
+  Landmark,
+  LockKeyhole,
+  Mail,
+  Menu,
+  MessageCircle,
+  PieChart,
+  ReceiptText,
+  ShieldCheck,
+  TrendingUp,
+  Wallet,
+  X,
+  Zap,
+} from "lucide-react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
-import FrictionStage from "@/components/FrictionStage";
 import { frictionPains as pains } from "@/data/frictionPains";
 
 type TriageState = { profile: string; pains: string[]; interests: string[]; name: string; company: string; phone: string; email: string; timing: string; notes: string };
@@ -15,56 +35,71 @@ const interests = [
   { id: "escrow", title: "Conta escrow", icon: ShieldCheck },
   { id: "caixa-tokenizado", title: "Caixa Tokenizado", icon: PieChart },
 ];
-const chapters = ["A ponte", "Tradicional", "A estrutura", "O movimento", "O próximo passo"];
-const layerDetails = {
-  "01": { title: "Gestão de investimentos sem custódia", body: "O dinheiro permanece na sua carteira. Você autoriza a Cadach a estruturar os investimentos, acompanha cada passo e recebe uma mensagem no app da carteira multissinatura a cada movimento, em tempo real." },
-  "02": { title: "Rotas globais para operar sem fricção", body: "Seu pagamento em Pix se transforma em BRT, que pode ser convertido na sua conta para USDT ou USDC e enviado para qualquer lugar do mundo na velocidade de um Pix. Para receber em euro e dólar, sua conta pode contar com IBAN, SWIFT, limites altos e estrutura desenhada para reduzir bloqueios." },
-  "03": { title: "HOME EQUITY", body: "Precisa de capital de giro ou quer alavancar seus negócios? O HOME EQUITY utiliza o patrimônio como garantia para estruturar crédito sob medida, com taxas a partir de 0,8% e carência de até 24 meses, conforme análise. Atuamos em parceria com fundos e bancos para buscar as melhores condições para o seu projeto e o momento da sua operação. A análise e a liberação do crédito estão sujeitas à consulta e aprovação." },
-  "05": { title: "Caixa Tokenizado: o caixa parado trabalhando em dólar", body: "O dinheiro que fica parado entre receber e pagar pode ser alocado em stablecoin e em tesouro americano tokenizado, sem custódia e com multiassinatura. Você acompanha em tempo real onde o caixa está, e a remuneração da Cadach é sobre o rendimento gerado, não sobre o principal. Condições, emissores e mínimos são definidos caso a caso, sob consulta. Sem retorno garantido." },
-  "04": { title: "Conta escrow para proteger a negociação", body: "O dinheiro fica travado até a operação ser concluída. Assim, os dois lados têm uma camada objetiva de segurança e a confiança deixa de depender apenas da promessa." },
-};
-const stars = Array.from({ length: 42 }, (_, index) => ({ left: `${(index * 37) % 100}%`, top: `${(index * 61) % 86}%`, delay: `${(index % 7) * .6}s`, size: index % 5 === 0 ? 2 : 1 }));
-const clockZones = [
-  { label: "Brasil · São Paulo", timeZone: "America/Sao_Paulo" },
-  { label: "Paraguai · Assunção", timeZone: "America/Asuncion" },
-  { label: "EUA · Nova York", timeZone: "America/New_York" },
-  { label: "Inglaterra · Londres", timeZone: "Europe/London" },
-  { label: "China · Xangai", timeZone: "Asia/Shanghai" },
+
+const partners = ["BIB Capital", "Capital Invest", "Ether Global", "Divipay", "B&K PAY"];
+
+const painCards = [
+  { icon: ReceiptText, title: "Bitributação", copy: "A mesma receita tributada mais de uma vez no caminho até o caixa, sem uma rota desenhada para a operação." },
+  { icon: Landmark, title: "Bloqueio de contas", copy: "Pagamento relevante retido por análise automática, sem prazo e sem interlocutor, com a operação esperando." },
+  { icon: Wallet, title: "Limites transacionais", copy: "O volume cresceu e o limite ficou para trás. Cada pagamento vira exceção manual e pedido de autorização." },
+  { icon: Globe2, title: "Operação global", copy: "Receber e pagar fora do Brasil com spread, tarifas e prazos que só aparecem depois que o dinheiro saiu." },
+  { icon: HandCoins, title: "Carência de crédito", copy: "Patrimônio existe, mas o crédito chega caro, curto e sem desenho de garantia, prazo e carência." },
+  { icon: EyeOff, title: "Investimentos às escuras", copy: "O capital entra e a visibilidade some: sem acompanhamento em tempo real de cada movimento." },
 ];
 
-function getClockTimes() {
-  return clockZones.map(zone => ({ ...zone, time: new Intl.DateTimeFormat("pt-BR", { timeZone: zone.timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()) }));
-}
+const products = [
+  {
+    code: "01",
+    icon: TrendingUp,
+    title: "Gestão de investimentos sem custódia",
+    copy: "O dinheiro permanece na sua carteira. Você autoriza a Cadach a estruturar os investimentos, acompanha cada passo e recebe uma mensagem no app da carteira multissinatura a cada movimento, em tempo real.",
+    points: ["Carteira e dinheiro sempre com você", "Multiassinatura e acompanhamento em tempo real", "Sem entregar a custódia a ninguém"],
+  },
+  {
+    code: "02",
+    icon: Globe2,
+    title: "Contas protegidas por blockchain",
+    copy: "Conta para receber e enviar por cripto, IBAN, SWIFT e reais. Tudo vira token, que pode ser usado para Pix no Brasil, pagamento por QR code e cartão cripto, com limites desenhados para o seu volume.",
+    points: ["IBAN · SWIFT · Pix · QR code · cartão", "Estrutura pensada para reduzir bloqueios automáticos", "Operação documentada e declarada"],
+  },
+  {
+    code: "03",
+    icon: Zap,
+    title: "Home Equity",
+    copy: "Crédito com garantia de imóvel rural ou urbano, estruturado com fundos e bancos parceiros para capital de giro ou alavancagem do negócio, conforme análise do perfil e do projeto.",
+    points: ["Taxas a partir de 0,8%", "Carência de até 24 meses", "Análise e liberação sujeitas a consulta e aprovação"],
+  },
+  {
+    code: "04",
+    icon: ShieldCheck,
+    title: "Conta escrow",
+    copy: "O dinheiro fica travado até a operação ser concluída. Os dois lados ganham uma camada objetiva de segurança e a confiança deixa de depender apenas da promessa.",
+    points: ["Liquidação controlada", "Governança para os dois lados", "Ideal para negociações de valor relevante"],
+  },
+  {
+    code: "05",
+    icon: PieChart,
+    title: "Caixa Tokenizado",
+    copy: "O caixa que fica parado entre receber e pagar pode ser alocado em stablecoin e em tesouro americano tokenizado, sem custódia e com multiassinatura. Você acompanha em tempo real onde o caixa está.",
+    points: ["Caixa em dólar digital, sem custódia", "Remuneração da Cadach sobre o rendimento, não sobre o principal", "Condições e mínimos caso a caso, sem retorno garantido"],
+  },
+];
+
+const steps = [
+  { code: "1", title: "Triagem estratégica", copy: "Você conta o perfil da operação, as fricções que vive hoje e o que quer estruturar. Leva cerca de três minutos." },
+  { code: "2", title: "Estrutura sob medida", copy: "Desenhamos as camadas certas para o seu momento: contas, crédito, gestão ou caixa, com parceiros do ecossistema." },
+  { code: "3", title: "Você no controle", copy: "A operação roda com autonomia, transparência e acompanhamento em tempo real. A custódia permanece sempre com o titular." },
+];
 
 function toggleValue(values: string[], value: string) { return values.includes(value) ? values.filter(item => item !== value) : [...values, value]; }
-function scrollToChapter(index: number) { document.getElementById(`chapter-${index}`)?.scrollIntoView({ behavior: "smooth" }); }
 
 export default function Home() {
-  const [active, setActive] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [triageOpen, setTriageOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [triage, setTriage] = useState<TriageState>(initialTriage);
-  const [clockTimes, setClockTimes] = useState(getClockTimes);
-  const [activeLayer, setActiveLayer] = useState("01");
   const leadMutation = trpc.leads.submit.useMutation();
-  const stageRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const root = stageRef.current;
-    if (!root) return;
-    const sections = Array.from(root.querySelectorAll<HTMLElement>(".chapter"));
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(Number(entry.target.getAttribute("data-chapter") || 0)); }), { root, threshold: .62 });
-    sections.forEach(section => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const interval = window.setInterval(() => setClockTimes(getClockTimes()), 30000);
-    return () => window.clearInterval(interval);
-  }, []);
 
   const summary = useMemo(() => ({
     profile: triage.profile || "não informado",
@@ -73,11 +108,11 @@ export default function Home() {
   }), [triage]);
   const whatsappLink = useMemo(() => `https://wa.me/5537999927589?text=${encodeURIComponent(`Olá, equipe Cadach. Concluí a triagem estratégica. Perfil: ${summary.profile}. Dores: ${summary.pains}. Soluções de interesse: ${summary.interests}. Meu nome: ${triage.name || "não informado"}. Empresa: ${triage.company || "não informada"}.`)}`, [summary, triage]);
   const update = <K extends keyof TriageState>(key: K, value: TriageState[K]) => setTriage(current => ({ ...current, [key]: value }));
-  const openTriage = (preselected: string[] = []) => {
+  const openTriage = () => {
     setTriageOpen(true);
     setSubmitted(false);
     setStep(1);
-    if (preselected.length) setTriage(current => ({ ...current, pains: preselected }));
+    setMenuOpen(false);
   };
   const goNext = () => {
     if (step === 1 && !triage.profile) return toast.error("Escolha o perfil que representa sua operação.");
@@ -91,58 +126,334 @@ export default function Home() {
     setSubmitted(true); toast.success("Triagem registrada.");
   };
 
-  return <main className="immersive-site">
-    <div className="space-field" aria-hidden="true">{stars.map((star, index) => <i key={index} style={{ left: star.left, top: star.top, animationDelay: star.delay, width: star.size, height: star.size }} />)}</div>
-    <header className="immersive-header">
-      <a href="#chapter-0" className="immersive-brand"><img src="/CADACH01.png" alt="Cadach Consultoria DeFi" /><span>CONSULTORIA DEFI</span></a>
-      <div className="chapter-status"><span>CADACH / INFRAESTRUTURA FINANCEIRA PRIVADA</span><strong>0{active + 1} <b>/</b> 05</strong></div>
-      <button className="immersive-menu" onClick={() => { setMenuOpen(current => !current); setContactOpen(false); }} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
-      <nav className={`chapter-menu ${menuOpen ? "open" : ""}`}>
-        <a className="menu-feature" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => { setMenuOpen(false); setContactOpen(false); }}>
-          <span className="menu-feature-icon"><PieChart size={15} /></span>
-          <span className="menu-feature-copy"><b>Análise de carteira</b><small>Analisamos e entregamos um diagnóstico de como está sua performance.</small></span>
-          <ArrowUpRight size={14} className="menu-feature-arrow" />
-        </a>
-        <span className="menu-divider" />
-        <div className="menu-utility">
-          <a href="https://app.apollo.io/" target="_blank" rel="noreferrer"><ArrowUpRight size={14} /><span>Área da equipe</span></a>
-          <button onClick={() => setContactOpen(current => !current)} aria-expanded={contactOpen}><MessageCircle size={14} /><span>Contatos</span><ChevronDown size={13} className={contactOpen ? "rotated" : ""} /></button>
-          {contactOpen && <div className="menu-contacts"><a href="mailto:contato@cadach.com.br"><Mail size={14} /> contato@cadach.com.br</a><a href="https://www.instagram.com/cadach.defi/" target="_blank" rel="noreferrer"><Instagram size={14} /> @cadach.defi</a><a href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={14} /> WhatsApp</a></div>}
+  return (
+    <main className="c-site">
+      <header className="c-header">
+        <div className="c-wrap c-header-inner">
+          <a href="#topo" className="c-brand" aria-label="Cadach Consultoria DeFi">
+            <img src="/CADACH01.png" alt="Cadach Consultoria DeFi" />
+            <span>CONSULTORIA DEFI</span>
+          </a>
+          <nav className={`c-nav ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
+            <a href="#produtos" onClick={() => setMenuOpen(false)}>Produtos</a>
+            <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
+            <a href="#parceiros" onClick={() => setMenuOpen(false)}>Parceiros</a>
+            <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
+          </nav>
+          <div className="c-header-ctas">
+            <a className="c-btn c-btn-ghost" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer">Falar com a Cadach</a>
+            <button className="c-btn c-btn-primary" onClick={openTriage}>Iniciar triagem</button>
+            <button className="c-menu-btn" onClick={() => setMenuOpen(current => !current)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
-        <span className="menu-divider" />
-        {chapters.map((chapter, index) => <button key={chapter} className={active === index ? "active" : ""} onClick={() => { scrollToChapter(index); setMenuOpen(false); setContactOpen(false); }}><span>0{index + 1}</span>{chapter}</button>)}
-      </nav>
-    </header>
-    <div className="chapter-progress" aria-hidden="true"><span style={{ width: `${((active + 1) / chapters.length) * 100}%` }} /></div>
+      </header>
 
-    <section ref={stageRef} className="chapter-stage" aria-label="Apresentação Cadach">
-      <article id="chapter-0" data-chapter="0" className="chapter chapter-hero">
-        <div className="chapter-inner two-col">
-          <div className="chapter-copy hero-copy-new"><div className="micro-label"><span /> CADACH / INFRAESTRUTURA FINANCEIRA PRIVADA</div><h1>Sua empresa no controle<br />do <span>próprio dinheiro.</span></h1><p>Movimentar sem bloqueio automático de banco, transformar imóvel em crédito e investir sem entregar a custódia a ninguém. Consultoria e estruturação para empresas que movimentam volume, do Brasil ao global.</p><div className="hero-trust"><span><ShieldCheck size={13} /> SEM CUSTÓDIA DOS ATIVOS</span><span><Globe2 size={13} /> IBAN · SWIFT · PIX · USDT</span><span><LockKeyhole size={13} /> OPERAÇÃO DOCUMENTADA</span></div><button className="chapter-cta" onClick={() => openTriage()}>Explorar sua estrutura <ArrowDown size={16} /></button></div>
-          <div className="hero-object"><div className="object-halo halo-one" /><div className="object-halo halo-two" /><img className="hero-logo-original" src="/CADACH01.png" alt="Cadach Consultoria DeFi" /></div>
+      <section id="topo" className="c-hero">
+        <div className="c-wrap c-hero-grid">
+          <div className="c-hero-copy">
+            <span className="c-badge">CONSULTORIA DEFI · INFRAESTRUTURA FINANCEIRA PRIVADA</span>
+            <h1>Sua empresa no controle do próprio dinheiro.</h1>
+            <p>Movimentar sem bloqueio automático de banco, transformar imóvel em crédito e investir sem entregar a custódia a ninguém. Consultoria e estruturação para empresas que movimentam volume, do Brasil ao global.</p>
+            <div className="c-hero-ctas">
+              <button className="c-btn c-btn-primary c-btn-lg" onClick={openTriage}>Iniciar triagem estratégica <ArrowRight size={17} /></button>
+              <a className="c-btn c-btn-outline c-btn-lg" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={17} /> Falar no WhatsApp</a>
+            </div>
+            <div className="c-trust-line">
+              <span><ShieldCheck size={15} /> Sem custódia dos ativos</span>
+              <span><Globe2 size={15} /> IBAN · SWIFT · Pix · USDT</span>
+              <span><LockKeyhole size={15} /> Operação documentada</span>
+            </div>
+          </div>
+
+          <div className="c-panel" aria-label="Painel ilustrativo de conta Cadach">
+            <div className="c-panel-head">
+              <div>
+                <small>Conta global · empresa</small>
+                <strong>US$ 48.250,00</strong>
+                <span>Saldo em dólar digital, sob sua custódia</span>
+              </div>
+              <span className="c-panel-chip"><ShieldCheck size={13} /> Multiassinatura ativa</span>
+            </div>
+            <div className="c-panel-actions">
+              <span><Wallet size={15} /> Pix</span>
+              <span><Globe2 size={15} /> IBAN / SWIFT</span>
+              <span><ArrowUpRight size={15} /> USDT</span>
+            </div>
+            <ul className="c-panel-list">
+              <li>
+                <span className="c-panel-icon"><ArrowUpRight size={15} /></span>
+                <div><b>Pix recebido</b><small>Convertido para dólar digital</small></div>
+                <strong className="c-pos">+ R$ 25.000</strong>
+              </li>
+              <li>
+                <span className="c-panel-icon"><Globe2 size={15} /></span>
+                <div><b>Pagamento internacional</b><small>Via IBAN, com comprovante</small></div>
+                <strong>− US$ 8.400</strong>
+              </li>
+              <li>
+                <span className="c-panel-icon"><PieChart size={15} /></span>
+                <div><b>Caixa Tokenizado</b><small>Alocado, acompanhado em tempo real</small></div>
+                <strong className="c-pos">US$ 30.000</strong>
+              </li>
+              <li>
+                <span className="c-panel-icon"><LockKeyhole size={15} /></span>
+                <div><b>Movimento autorizado</b><small>Assinatura confirmada por você</small></div>
+                <strong>Agora</strong>
+              </li>
+            </ul>
+            <p className="c-panel-note">Painel ilustrativo. Valores de exemplo, sem promessa de retorno.</p>
+          </div>
         </div>
-        <div className="bottom-prompt"><span>DESÇA PARA EXPLORAR</span><ArrowDown size={15} /></div>
-      </article>
+      </section>
 
-      <article id="chapter-1" data-chapter="1" className="chapter chapter-friction2">
-        <FrictionStage onStartTriage={openTriage} />
-      </article>
+      <section id="parceiros" className="c-partners">
+        <div className="c-wrap">
+          <span>PARCEIROS DO ECOSSISTEMA</span>
+          <div className="c-partner-list">
+            {partners.map(partner => <b key={partner}>{partner}</b>)}
+          </div>
+        </div>
+      </section>
 
-      <article id="chapter-2" data-chapter="2" className="chapter chapter-structure">
-        <div className="chapter-inner"><div className="chapter-kicker">ETAPA 03 / A ESTRUTURA</div><h2>Escolha uma estrutura<br /><span>sob medida</span> para seu negócio.</h2><p className="chapter-intro">A Cadach articula camadas para que a decisão financeira deixe de ser um improviso e passe a funcionar como infraestrutura.</p><div className="layers"><div className="layer-line" />{[{ code: "01", title: "GESTÃO DE INVESTIMENTOS", copy: "Sua custódia", icon: LockKeyhole }, { code: "02", title: "CONTAS PROTEGIDAS", copy: <>IBAN · SWIFT · contas globais<br />Cripto · swap</>, icon: Globe2 }, { code: "03", title: "HOME EQUITY", copy: <>Taxas a partir de 0,8%<br />Carência de até 24 meses</>, icon: Zap }, { code: "04", title: "CONTA ESCROW", copy: "Governança · liquidação controlada", icon: ShieldCheck }, { code: "05", title: "CAIXA TOKENIZADO", copy: <>Caixa em dólar digital<br />Sem custódia · tempo real</>, icon: PieChart }].map(item => { const Icon = item.icon; return <div className={`layer-card ${activeLayer === item.code ? "selected" : ""}`} key={item.code} role="button" tabIndex={0} onClick={() => setActiveLayer(item.code)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") setActiveLayer(item.code); }}><span className="layer-code">{item.code}</span><Icon size={17} /><div><b>{item.title}</b><small>{item.copy}</small></div><ArrowUpRight size={15} /></div>; })}</div><div className="layer-detail"><span className="layer-detail-label">ESTRUTURA SELECIONADA</span><h3>{layerDetails[activeLayer as keyof typeof layerDetails].title}</h3><p>{layerDetails[activeLayer as keyof typeof layerDetails].body}</p></div></div>
-      </article>
+      <section className="c-section">
+        <div className="c-wrap">
+          <span className="c-kicker">AS DORES</span>
+          <h2>Quando a estrutura não acompanha, a operação paga a conta.</h2>
+          <p className="c-lead">São fricções comuns em empresas que movimentam volume. A Cadach desenha a estrutura para cada uma delas, sem promessa de resultado e com análise caso a caso.</p>
+          <div className="c-grid c-grid-3">
+            {painCards.map(pain => {
+              const Icon = pain.icon;
+              return (
+                <article className="c-card" key={pain.title}>
+                  <span className="c-card-icon"><Icon size={20} /></span>
+                  <h3>{pain.title}</h3>
+                  <p>{pain.copy}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      <article id="chapter-3" data-chapter="3" className="chapter chapter-movement">
-        <div className="chapter-inner two-col align-center"><div className="movement-map"><div className="movement-film"><video src="/global-connected-globe.mp4" autoPlay loop muted playsInline preload="auto" aria-label="Celular conectado ao mundo e globo blockchain girando" /></div><div className="map-grid" /><div className="map-node node-br"><span>BR</span><i /></div><div className="map-node node-global"><span>WORLD</span><i /></div><svg viewBox="0 0 600 420" aria-hidden="true"><path d="M115 225 C190 90, 287 350, 465 148" /><path d="M115 225 C245 245, 300 120, 465 148" /></svg><div className="map-coordinates">23° 33' S<br />46° 38' W</div></div><div className="chapter-copy"><div className="chapter-kicker">ETAPA 04 / O MOVIMENTO</div><h2>Capital em<br /><span>movimento.</span><br />Com clareza.</h2><p>Uma operação mais fluida nasce quando contas, crédito, estratégia patrimonial e governança conversam entre si.</p><div className="time-strip">{clockTimes.map(zone => <span key={zone.timeZone}>{zone.label}<b>{zone.time}</b></span>)}</div></div></div>
-      </article>
+      <section id="produtos" className="c-section c-section-alt">
+        <div className="c-wrap">
+          <span className="c-kicker">PRODUTOS</span>
+          <h2>Uma estrutura sob medida para o seu negócio.</h2>
+          <p className="c-lead">Camadas que conversam entre si: contas, crédito, gestão e caixa, articuladas para a decisão financeira deixar de ser improviso.</p>
+          <div className="c-products">
+            {products.map(product => {
+              const Icon = product.icon;
+              return (
+                <article className="c-product" key={product.code}>
+                  <div className="c-product-head">
+                    <span className="c-card-icon"><Icon size={22} /></span>
+                    <span className="c-product-code">{product.code}</span>
+                  </div>
+                  <h3>{product.title}</h3>
+                  <p>{product.copy}</p>
+                  <ul>
+                    {product.points.map(point => <li key={point}><Check size={15} /> {point}</li>)}
+                  </ul>
+                  <button className="c-link-btn" onClick={openTriage}>Estruturar isso para mim <ArrowRight size={15} /></button>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      <article id="chapter-4" data-chapter="4" className="chapter chapter-next"><div className="chapter-inner next-inner"><div className="chapter-kicker">ETAPA 05 / O PRÓXIMO PASSO</div><h2>Seu negócio merece<br /><span>uma infraestrutura à altura dos seus objetivos.</span></h2><div className="cta-message"><p><strong>Seu negócio merece uma infraestrutura, não um improviso.</strong></p><p>A Cadach vai além da consultoria tradicional. Desenvolvemos e estruturamos ecossistemas financeiros sob medida, alinhados às necessidades de cada negócio, conectando operações, capital e soluções estratégicas às oportunidades do mercado global.</p><p>Somos a ponte entre o seu negócio e uma infraestrutura financeira sem fronteiras, com autonomia, transparência e controle. <strong>A custódia dos recursos permanece sempre sob responsabilidade do próprio titular.</strong></p><p>Vamos desenhar a estrutura certa para o próximo estágio do seu negócio?</p><p><strong>Entre em contato com a Cadach.</strong><br />Nossa equipe retornará em até 24 horas.</p></div><button className="chapter-cta bright" onClick={() => openTriage()}>Iniciar triagem estratégica <ArrowRight size={16} /></button><div className="next-foot"><span><ShieldCheck size={14} /> SEM CUSTÓDIA DOS ATIVOS</span><span><Clock3 size={14} /> 03 MINUTOS</span><span><Globe2 size={14} /> BRASIL + GLOBAL</span></div><div className="founder-block"><div><span className="partner-label">QUEM ESTRUTURA COM VOCÊ</span><p><strong>Flávia Adão</strong>, consultora de estratégias DeFi não custodiais e soluções B2B. Você fala direto com quem desenha a estrutura, sem robô e sem intermediário.</p></div></div><div className="proof-block"><span className="partner-label">QUEM JÁ ESTRUTURA COM A CADACH</span><div className="proof-grid"><div className="proof-card"><p>“Depoimento de cliente autorizado entra aqui.”</p><small>EMPRESA · SETOR</small></div><div className="proof-card"><p>“Resultado autorizado, com contexto e data, entra aqui.”</p><small>OPERAÇÃO · ANO</small></div><div className="proof-card"><p>“Print ou número autorizado entra aqui.”</p><small>CASO · SEGMENTO</small></div></div></div><div className="partner-block"><span className="partner-label">PARCEIROS DO ECOSSISTEMA</span><div className="partner-list"><b>BIB Capital</b><b>Capital Invest</b><b>Ether Global</b><b>Divipay</b><b>B&amp;K PAY</b></div></div><div className="legal-company"><strong>CADACH CONSULTORIA LTDA</strong><span>CNPJ 56.419.169/0001-35</span></div><p className="legal-disclaimer">A Cadach atua como consultoria e estruturação de operações. As informações desta página são institucionais e não constituem recomendação financeira individual, promessa de retorno ou garantia de aprovação de crédito. Condições, taxas, prazos e elegibilidade são avaliados caso a caso, sob consulta. A custódia dos recursos permanece sempre com o titular.</p><div className="contact-block"><span className="partner-label">CONTATOS</span><div><a href="mailto:contato@cadach.com.br"><Mail size={16} /> contato@cadach.com.br</a><a href="https://www.instagram.com/cadach.defi/" target="_blank" rel="noreferrer"><Instagram size={17} /> @cadach.defi</a><a href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a></div></div></div><div className="next-orbit orbit-large" /><div className="next-orbit orbit-small" /></article>
-    </section>
+      <section id="como-funciona" className="c-section">
+        <div className="c-wrap">
+          <span className="c-kicker">COMO FUNCIONA</span>
+          <h2>Do primeiro contato à operação, em três passos.</h2>
+          <div className="c-grid c-grid-3 c-steps">
+            {steps.map(stepItem => (
+              <article className="c-step" key={stepItem.code}>
+                <span className="c-step-code">{stepItem.code}</span>
+                <h3>{stepItem.title}</h3>
+                <p>{stepItem.copy}</p>
+              </article>
+            ))}
+          </div>
+          <div className="c-how-cta">
+            <span><Clock3 size={15} /> Triagem em cerca de 3 minutos</span>
+            <span><ShieldCheck size={15} /> Sem custódia dos ativos</span>
+            <span><Globe2 size={15} /> Brasil + global</span>
+          </div>
+        </div>
+      </section>
 
-    <div className="chapter-controls"><button onClick={() => scrollToChapter(Math.max(0, active - 1))} disabled={active === 0} aria-label="Capítulo anterior"><ArrowLeft size={17} /></button><span>DESLIZE PARA NAVEGAR</span><button onClick={() => scrollToChapter(Math.min(chapters.length - 1, active + 1))} disabled={active === chapters.length - 1} aria-label="Próximo capítulo"><ArrowRight size={17} /></button></div>
-    <footer className="immersive-footer"><span>© CADACH / 2026</span><span>CADACH CONSULTORIA LTDA · CNPJ 56.419.169/0001-35</span><div className="footer-contacts"><a href="mailto:contato@cadach.com.br" aria-label="Contato por e-mail"><Mail size={15} /></a><a href="https://www.instagram.com/cadach.defi/" target="_blank" rel="noreferrer" aria-label="Instagram @cadach.defi"><Instagram size={15} /><span>@cadach.defi</span></a><a href="https://wa.me/5537999927589" target="_blank" rel="noreferrer" aria-label="WhatsApp Cadach"><MessageCircle size={15} /><span>WhatsApp</span></a></div></footer>
-    <a className="floating-whatsapp" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer" aria-label="Falar com a Cadach pelo WhatsApp"><MessageCircle size={23} /></a>
+      <section className="c-section c-section-alt">
+        <div className="c-wrap">
+          <span className="c-kicker">PROVA SOCIAL</span>
+          <h2>Quem já estrutura com a Cadach.</h2>
+          <div className="c-grid c-grid-3">
+            <article className="c-proof">
+              <p>“Depoimento de cliente autorizado entra aqui.”</p>
+              <small>EMPRESA · SETOR</small>
+            </article>
+            <article className="c-proof">
+              <p>“Resultado autorizado, com contexto e data, entra aqui.”</p>
+              <small>OPERAÇÃO · ANO</small>
+            </article>
+            <article className="c-proof">
+              <p>“Print ou número autorizado entra aqui.”</p>
+              <small>CASO · SEGMENTO</small>
+            </article>
+          </div>
 
-    {triageOpen && <div className="triage-modal" role="dialog" aria-modal="true" aria-label="Triagem estratégica"><div className="modal-backdrop" onClick={() => setTriageOpen(false)} /><div className="modal-card"><div className="modal-head"><div><span className="chapter-kicker">CADACH / TRIAGEM PRIVADA</span><h3>{submitted ? "Seu próximo movimento" : `Etapa 0${step} / 04`}</h3></div><button onClick={() => setTriageOpen(false)} aria-label="Fechar"><X size={18} /></button></div>{!submitted && <div className="modal-progress"><span style={{ width: `${step * 25}%` }} /></div>}{!submitted && <>{step === 1 && <div className="modal-body"><p>Qual contexto representa melhor sua operação?</p><div className="modal-options">{[{ id: "empresa", title: "Empresa", copy: "Operação, tesouraria ou expansão." }, { id: "investidor", title: "Investidor", copy: "Patrimônio, liquidez ou alocação." }, { id: "ambos", title: "Empresa e patrimônio", copy: "Os dois lados conectados." }].map(item => <button className={triage.profile === item.id ? "selected" : ""} onClick={() => update("profile", item.id)} key={item.id}><i>{triage.profile === item.id && <Check size={12} />}</i><span><b>{item.title}</b><small>{item.copy}</small></span><ArrowUpRight size={14} /></button>)}</div></div>}{step === 2 && <div className="modal-body"><p>Onde está a maior fricção?</p><div className="modal-options compact">{pains.map(item => <button className={triage.pains.includes(item.id) ? "selected" : ""} onClick={() => update("pains", toggleValue(triage.pains, item.id))} key={item.id}><i>{triage.pains.includes(item.id) && <Check size={12} />}</i><b>{item.title}</b></button>)}</div></div>}{step === 3 && <div className="modal-body"><p>O que você quer estruturar?</p><div className="modal-options compact">{interests.map(item => { const Icon = item.icon; return <button className={triage.interests.includes(item.id) ? "selected" : ""} onClick={() => update("interests", toggleValue(triage.interests, item.id))} key={item.id}><Icon size={15} /><b>{item.title}</b></button>; })}</div></div>}{step === 4 && <div className="modal-body form-body"><p>Como podemos continuar?</p><label>Nome<input value={triage.name} onChange={event => update("name", event.target.value)} placeholder="Seu nome" /></label><label>WhatsApp<input value={triage.phone} onChange={event => update("phone", event.target.value)} placeholder="(00) 00000-0000" /></label><label>Empresa <em>opcional</em><input value={triage.company} onChange={event => update("company", event.target.value)} placeholder="Nome da empresa" /></label><label>E-mail <em>opcional</em><input value={triage.email} onChange={event => update("email", event.target.value)} placeholder="voce@empresa.com" /></label></div>}<div className="modal-actions">{step > 1 && <button className="modal-back" onClick={() => setStep(current => current - 1)}><ArrowLeft size={15} /> Voltar</button>}<button className="modal-next" onClick={step < 4 ? goNext : submitTriage} disabled={leadMutation.isPending}>{step < 4 ? <>Continuar <ArrowRight size={15} /></> : <>{leadMutation.isPending ? "Registrando" : "Ver meu resumo"} <ArrowUpRight size={15} /></>}</button></div></>}{submitted && <div className="modal-result"><div className="result-icon"><Check size={20} /></div><p>Seu ponto de partida está pronto.</p><div className="summary-lines"><span><b>Perfil</b>{summary.profile}</span><span><b>Fricções</b>{summary.pains}</span><span><b>Interesses</b>{summary.interests}</span></div><a href={whatsappLink} target="_blank" rel="noreferrer" className="modal-next full"><MessageCircle size={15} /> Abrir WhatsApp com resumo</a><button className="modal-back center" onClick={() => { setSubmitted(false); setTriage(initialTriage); setStep(1); }}>Refazer triagem</button></div>}</div></div>}
-  </main>;
+          <div className="c-founder">
+            <span className="c-kicker">QUEM ESTRUTURA COM VOCÊ</span>
+            <h3>Flávia Adão</h3>
+            <p>Consultora de estratégias DeFi não custodiais e soluções B2B. Você fala direto com quem desenha a estrutura, sem robô e sem intermediário: da triagem ao acompanhamento da operação, com a custódia sempre nas suas mãos.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" className="c-cta-final">
+        <div className="c-wrap c-cta-inner">
+          <h2>Seu negócio merece uma infraestrutura, não um improviso.</h2>
+          <p>Vamos desenhar a estrutura certa para o próximo estágio do seu negócio? Faça a triagem estratégica ou chame direto no WhatsApp. Nossa equipe retorna em até 24 horas.</p>
+          <div className="c-hero-ctas c-cta-center">
+            <button className="c-btn c-btn-primary c-btn-lg" onClick={openTriage}>Iniciar triagem estratégica <ArrowRight size={17} /></button>
+            <a className="c-btn c-btn-outline c-btn-lg" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={17} /> Falar no WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="c-footer">
+        <div className="c-wrap">
+          <div className="c-footer-grid">
+            <div>
+              <a href="#topo" className="c-brand" aria-label="Cadach Consultoria DeFi">
+                <img src="/CADACH01.png" alt="Cadach Consultoria DeFi" />
+                <span>CONSULTORIA DEFI</span>
+              </a>
+              <p>Infraestrutura financeira privada para empresas que movimentam volume, do Brasil ao global.</p>
+            </div>
+            <nav aria-label="Produtos">
+              <b>Produtos</b>
+              <a href="#produtos">Gestão sem custódia</a>
+              <a href="#produtos">Contas protegidas</a>
+              <a href="#produtos">Home Equity</a>
+              <a href="#produtos">Conta escrow</a>
+              <a href="#produtos">Caixa Tokenizado</a>
+            </nav>
+            <nav aria-label="Empresa">
+              <b>Empresa</b>
+              <a href="#como-funciona">Como funciona</a>
+              <a href="#parceiros">Parceiros</a>
+              <a href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer">Análise de carteira</a>
+            </nav>
+            <div className="c-footer-contact">
+              <b>Contato</b>
+              <a href="mailto:contato@cadach.com.br"><Mail size={15} /> contato@cadach.com.br</a>
+              <a href="https://www.instagram.com/cadach.defi/" target="_blank" rel="noreferrer"><Instagram size={15} /> @cadach.defi</a>
+              <a href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>
+            </div>
+          </div>
+          <p className="c-disclaimer">A Cadach atua como consultoria e estruturação de operações. As informações desta página são institucionais e não constituem recomendação financeira individual, promessa de retorno ou garantia de aprovação de crédito. Condições, taxas, prazos e elegibilidade são avaliados caso a caso, sob consulta. A custódia dos recursos permanece sempre com o titular.</p>
+          <div className="c-footer-bottom">
+            <span>© CADACH / 2026</span>
+            <span>CADACH CONSULTORIA LTDA · CNPJ 56.419.169/0001-35</span>
+          </div>
+        </div>
+      </footer>
+
+      <a className="c-floating-whatsapp" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer" aria-label="Falar com a Cadach pelo WhatsApp"><MessageCircle size={24} /></a>
+
+      {triageOpen && (
+        <div className="c-modal" role="dialog" aria-modal="true" aria-label="Triagem estratégica">
+          <div className="c-modal-backdrop" onClick={() => setTriageOpen(false)} />
+          <div className="c-modal-card">
+            <div className="c-modal-head">
+              <div>
+                <span className="c-kicker">CADACH / TRIAGEM PRIVADA</span>
+                <h3>{submitted ? "Seu próximo movimento" : `Etapa 0${step} / 04`}</h3>
+              </div>
+              <button onClick={() => setTriageOpen(false)} aria-label="Fechar"><X size={18} /></button>
+            </div>
+            {!submitted && <div className="c-modal-progress"><span style={{ width: `${step * 25}%` }} /></div>}
+            {!submitted && (
+              <>
+                {step === 1 && (
+                  <div className="c-modal-body">
+                    <p>Qual contexto representa melhor sua operação?</p>
+                    <div className="c-modal-options">
+                      {[{ id: "empresa", title: "Empresa", copy: "Operação, tesouraria ou expansão." }, { id: "investidor", title: "Investidor", copy: "Patrimônio, liquidez ou alocação." }, { id: "ambos", title: "Empresa e patrimônio", copy: "Os dois lados conectados." }].map(item => (
+                        <button className={triage.profile === item.id ? "selected" : ""} onClick={() => update("profile", item.id)} key={item.id}>
+                          <i>{triage.profile === item.id && <Check size={12} />}</i>
+                          <span><b>{item.title}</b><small>{item.copy}</small></span>
+                          <ArrowUpRight size={14} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {step === 2 && (
+                  <div className="c-modal-body">
+                    <p>Onde está a maior fricção?</p>
+                    <div className="c-modal-options c-compact">
+                      {pains.map(item => (
+                        <button className={triage.pains.includes(item.id) ? "selected" : ""} onClick={() => update("pains", toggleValue(triage.pains, item.id))} key={item.id}>
+                          <i>{triage.pains.includes(item.id) && <Check size={12} />}</i>
+                          <b>{item.title}</b>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {step === 3 && (
+                  <div className="c-modal-body">
+                    <p>O que você quer estruturar?</p>
+                    <div className="c-modal-options c-compact">
+                      {interests.map(item => {
+                        const Icon = item.icon;
+                        return (
+                          <button className={triage.interests.includes(item.id) ? "selected" : ""} onClick={() => update("interests", toggleValue(triage.interests, item.id))} key={item.id}>
+                            <Icon size={15} />
+                            <b>{item.title}</b>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+                {step === 4 && (
+                  <div className="c-modal-body c-form-body">
+                    <p>Como podemos continuar?</p>
+                    <label>Nome<input value={triage.name} onChange={event => update("name", event.target.value)} placeholder="Seu nome" /></label>
+                    <label>WhatsApp<input value={triage.phone} onChange={event => update("phone", event.target.value)} placeholder="(00) 00000-0000" /></label>
+                    <label>Empresa <em>opcional</em><input value={triage.company} onChange={event => update("company", event.target.value)} placeholder="Nome da empresa" /></label>
+                    <label>E-mail <em>opcional</em><input value={triage.email} onChange={event => update("email", event.target.value)} placeholder="voce@empresa.com" /></label>
+                  </div>
+                )}
+                <div className="c-modal-actions">
+                  {step > 1 && <button className="c-btn c-btn-outline" onClick={() => setStep(current => current - 1)}>Voltar</button>}
+                  <button className="c-btn c-btn-primary" onClick={step < 4 ? goNext : submitTriage} disabled={leadMutation.isPending}>
+                    {step < 4 ? <>Continuar <ArrowRight size={15} /></> : <>{leadMutation.isPending ? "Registrando" : "Ver meu resumo"} <ArrowUpRight size={15} /></>}
+                  </button>
+                </div>
+              </>
+            )}
+            {submitted && (
+              <div className="c-modal-result">
+                <div className="c-result-icon"><Check size={20} /></div>
+                <p>Seu ponto de partida está pronto.</p>
+                <div className="c-summary-lines">
+                  <span><b>Perfil</b>{summary.profile}</span>
+                  <span><b>Fricções</b>{summary.pains}</span>
+                  <span><b>Interesses</b>{summary.interests}</span>
+                </div>
+                <a href={whatsappLink} target="_blank" rel="noreferrer" className="c-btn c-btn-primary c-btn-full"><MessageCircle size={15} /> Abrir WhatsApp com resumo</a>
+                <button className="c-link-btn c-center" onClick={() => { setSubmitted(false); setTriage(initialTriage); setStep(1); }}>Refazer triagem</button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </main>
+  );
 }
