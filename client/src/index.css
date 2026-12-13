@@ -642,8 +642,7 @@ h2 { font-size: clamp(45px, 6vw, 84px); line-height: .95; margin-bottom: 25px; }
 .hero-trust span { display: flex; align-items: center; gap: 6px; }
 .hero-trust svg { color: #67d8e4; }
 .founder-block { display: flex; align-items: center; gap: 22px; max-width: 710px; margin: 34px auto 0; padding-top: 22px; border-top: 1px solid rgba(103,216,228,.18); text-align: left; }
-.founder-block img, .founder-block .founder-avatar { width: 92px; height: 92px; object-fit: cover; object-position: center 22%; border-radius: 50%; border: 1px solid rgba(103,216,228,.45); flex: none; }
-.founder-block .founder-avatar { display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, rgba(103,216,228,.28), rgba(3,14,17,.9)); color: #d8f6f9; font-family: "DM Serif Display", Georgia, serif; font-size: 28px; letter-spacing: .06em; }
+.founder-block img { width: 92px; height: 92px; object-fit: cover; object-position: center 22%; border-radius: 50%; border: 1px solid rgba(103,216,228,.45); flex: none; }
 .founder-block p { margin: 8px 0 0; color: #a9c8cc; font-size: 13px; line-height: 1.65; }
 .founder-block strong { color: #e6f6f7; }
 .proof-block { max-width: 710px; margin: 30px auto 0; padding-top: 18px; border-top: 1px solid rgba(103,216,228,.18); }

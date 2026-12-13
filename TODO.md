@@ -27,6 +27,7 @@
 - Criar espaço para logos de parceiros e clientes.
 - Criar espaço para comentários e depoimentos.
 - Criar espaço para prints de resultados autorizados, com placeholders claramente identificados para substituição.
+- Pendentes de conteúdo real: foto de Flávia Adão (basta salvar como client/public/flavia-adao.jpg e reativar a tag img em Home.tsx) e os três depoimentos autorizados.
 
 ## Implementar a triagem estratégica
 
