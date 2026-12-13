@@ -138,6 +138,8 @@ export default function Home() {
             <a href="#produtos" onClick={() => setMenuOpen(false)}>Produtos</a>
             <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
             <a href="#parceiros" onClick={() => setMenuOpen(false)}>Parceiros</a>
+            <a href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Análise de carteira</a>
+            <a href="https://cadach.manus.space/" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Área da equipe</a>
             <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
           </nav>
           <div className="c-header-ctas">
@@ -346,6 +348,7 @@ export default function Home() {
               <a href="#como-funciona">Como funciona</a>
               <a href="#parceiros">Parceiros</a>
               <a href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer">Análise de carteira</a>
+              <a href="https://cadach.manus.space/" target="_blank" rel="noreferrer">Área da equipe</a>
             </nav>
             <div className="c-footer-contact">
               <b>Contato</b>
