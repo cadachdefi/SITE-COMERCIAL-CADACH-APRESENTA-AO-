@@ -99,43 +99,35 @@ a { color: inherit; text-decoration: none; }
 .c-trust-line span { display: inline-flex; align-items: center; gap: 7px; }
 .c-trust-line svg { color: var(--c-teal); }
 
-/* Hero panel mockup (CSS only) */
-.c-panel {
-  background: #fff; border: 1px solid var(--c-border); border-radius: 24px;
-  box-shadow: var(--c-shadow); padding: 28px;
+/* Hero media card: vídeo das possibilidades */
+.c-media-card {
+  background: #071822; border: 1px solid rgba(94, 234, 212, .22);
+  border-radius: 24px; overflow: hidden; box-shadow: var(--c-shadow);
 }
-.c-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.c-panel-head small { display: block; color: var(--c-muted); font-size: 13px; font-weight: 600; }
-.c-panel-head strong { display: block; margin-top: 6px; font-size: 36px; letter-spacing: -.02em; }
-.c-panel-head span { display: block; margin-top: 4px; color: var(--c-muted); font-size: 13px; }
-.c-panel-chip {
-  display: inline-flex; align-items: center; gap: 6px; flex: none;
-  background: var(--c-teal-soft); color: var(--c-teal-dark);
-  border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700;
+.c-media-video { position: relative; aspect-ratio: 16 / 9; background: #071822; }
+.c-media-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.c-media-tag {
+  position: absolute; top: 16px; left: 16px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(4, 16, 23, .74); border: 1px solid rgba(94, 234, 212, .4);
+  color: #b8f7ea; font-size: 10.5px; font-weight: 800; letter-spacing: .12em;
+  backdrop-filter: blur(6px);
 }
-.c-panel-actions { display: flex; gap: 10px; margin-top: 22px; }
-.c-panel-actions span {
-  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  border: 1px solid var(--c-border); border-radius: 12px; padding: 11px 8px;
-  font-size: 13px; font-weight: 700; color: var(--c-navy-soft); background: var(--c-bg-alt);
+.c-media-body { padding: 24px 26px 22px; background: linear-gradient(180deg, #0a2130 0%, #071822 100%); }
+.c-media-title { margin: 0; color: #fff; font-size: 21px; font-weight: 700; line-height: 1.32; letter-spacing: -.01em; }
+.c-media-list {
+  list-style: none; margin: 18px 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
 }
-.c-panel-actions svg { color: var(--c-teal); }
-.c-panel-list { list-style: none; margin: 10px 0 0; padding: 0; }
-.c-panel-list li {
-  display: flex; align-items: center; gap: 14px;
-  padding: 15px 2px; border-bottom: 1px solid var(--c-border);
-}
-.c-panel-list li:last-child { border-bottom: 0; }
-.c-panel-icon {
-  flex: none; width: 38px; height: 38px; border-radius: 12px;
-  background: var(--c-teal-soft); color: var(--c-teal);
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.c-panel-list b { display: block; font-size: 15px; }
-.c-panel-list small { display: block; margin-top: 2px; color: var(--c-muted); font-size: 13px; }
-.c-panel-list strong { margin-left: auto; font-size: 15px; white-space: nowrap; }
-.c-pos { color: var(--c-teal); }
-.c-panel-note { margin: 16px 0 0; color: var(--c-muted); font-size: 12px; }
+.c-media-list li { display: flex; align-items: center; gap: 8px; color: #d9f8f1; font-size: 13.5px; font-weight: 600; }
+.c-media-list svg { flex: none; color: #5eead4; }
+.c-media-note { margin: 18px 0 0; color: rgba(226, 247, 243, .68); font-size: 11.5px; }
+
+/* Equipe */
+.c-team { margin-top: 56px; }
+.c-team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+.c-team .c-founder { margin-top: 0; max-width: none; height: 100%; }
 
 /* Partners */
 .c-partners { border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); padding: 34px 0; text-align: center; }
@@ -304,6 +296,7 @@ a { color: inherit; text-decoration: none; }
 /* Responsive */
 @media (max-width: 960px) {
   .c-hero-grid { grid-template-columns: 1fr; gap: 44px; }
+  .c-team-grid { grid-template-columns: 1fr; }
   .c-grid-3 { grid-template-columns: 1fr 1fr; }
   .c-footer-grid { grid-template-columns: 1fr 1fr; }
   .c-nav { display: none; }
@@ -330,9 +323,10 @@ a { color: inherit; text-decoration: none; }
   .c-brand span { display: none; }
   .c-header-ctas .c-btn-primary { padding: 10px 16px; font-size: 14px; }
   .c-hero-ctas .c-btn { flex: 1; }
-  .c-panel { padding: 22px; }
-  .c-panel-head strong { font-size: 30px; }
-  .c-panel-actions span { font-size: 12px; }
+  .c-media-body { padding: 22px 20px 20px; }
+  .c-media-title { font-size: 19px; }
+  .c-media-list { grid-template-columns: 1fr; gap: 9px; }
+  .c-media-tag { top: 12px; left: 12px; font-size: 9.5px; padding: 6px 10px; }
   .c-founder { padding: 28px; }
   .c-modal-card { padding: 26px 22px; }
   .c-modal-options.c-compact { grid-template-columns: 1fr; }

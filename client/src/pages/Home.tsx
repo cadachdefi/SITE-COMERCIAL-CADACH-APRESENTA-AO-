@@ -36,7 +36,7 @@ const interests = [
   { id: "caixa-tokenizado", title: "Caixa Tokenizado", icon: PieChart },
 ];
 
-const partners = ["BIB Capital", "Capital Invest", "Ether Global", "Divipay", "B&K PAY"];
+const partners = ["BIB Capital", "Capital Invest", "Divipay", "B&K PAY"];
 
 const painCards = [
   { icon: ReceiptText, title: "Bitributação", copy: "A mesma receita tributada mais de uma vez no caminho até o caixa, sem uma rota desenhada para a operação." },
@@ -169,43 +169,31 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="c-panel" aria-label="Painel ilustrativo de conta Cadach">
-            <div className="c-panel-head">
-              <div>
-                <small>Conta global · empresa</small>
-                <strong>US$ 48.250,00</strong>
-                <span>Saldo em dólar digital, sob sua custódia</span>
-              </div>
-              <span className="c-panel-chip"><ShieldCheck size={13} /> Multiassinatura ativa</span>
+          <div className="c-media-card" aria-label="Vídeo com as possibilidades de estrutura financeira da Cadach">
+            <div className="c-media-video">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/videos/hero-possibilities.jpg"
+                aria-label="Cenas ilustrativas de conta global, crédito com garantia, custódia multisig e caixa tokenizado"
+              >
+                <source src="/videos/hero-possibilities.mp4" type="video/mp4" />
+              </video>
+              <span className="c-media-tag"><ShieldCheck size={13} /> O QUE JÁ É POSSÍVEL</span>
             </div>
-            <div className="c-panel-actions">
-              <span><Wallet size={15} /> Pix</span>
-              <span><Globe2 size={15} /> IBAN / SWIFT</span>
-              <span><ArrowUpRight size={15} /> USDT</span>
+            <div className="c-media-body">
+              <p className="c-media-title">Conta global, crédito e custódia no mesmo lugar.</p>
+              <ul className="c-media-list">
+                <li><Globe2 size={15} /> Pix · IBAN · SWIFT</li>
+                <li><HandCoins size={15} /> Crédito com garantia</li>
+                <li><LockKeyhole size={15} /> Custódia multisig</li>
+                <li><PieChart size={15} /> Caixa tokenizado</li>
+              </ul>
+              <p className="c-media-note">Cenas ilustrativas. Sem promessa de retorno.</p>
             </div>
-            <ul className="c-panel-list">
-              <li>
-                <span className="c-panel-icon"><ArrowUpRight size={15} /></span>
-                <div><b>Pix recebido</b><small>Convertido para dólar digital</small></div>
-                <strong className="c-pos">+ R$ 25.000</strong>
-              </li>
-              <li>
-                <span className="c-panel-icon"><Globe2 size={15} /></span>
-                <div><b>Pagamento internacional</b><small>Via IBAN, com comprovante</small></div>
-                <strong>− US$ 8.400</strong>
-              </li>
-              <li>
-                <span className="c-panel-icon"><PieChart size={15} /></span>
-                <div><b>Caixa Tokenizado</b><small>Alocado, acompanhado em tempo real</small></div>
-                <strong className="c-pos">US$ 30.000</strong>
-              </li>
-              <li>
-                <span className="c-panel-icon"><LockKeyhole size={15} /></span>
-                <div><b>Movimento autorizado</b><small>Assinatura confirmada por você</small></div>
-                <strong>Agora</strong>
-              </li>
-            </ul>
-            <p className="c-panel-note">Painel ilustrativo. Valores de exemplo, sem promessa de retorno.</p>
           </div>
         </div>
       </section>
@@ -306,10 +294,18 @@ export default function Home() {
             </article>
           </div>
 
-          <div className="c-founder">
+          <div className="c-team">
             <span className="c-kicker">QUEM ESTRUTURA COM VOCÊ</span>
-            <h3>Flávia Adão</h3>
-            <p>Consultora de estratégias DeFi não custodiais e soluções B2B. Você fala direto com quem desenha a estrutura, sem robô e sem intermediário: da triagem ao acompanhamento da operação, com a custódia sempre nas suas mãos.</p>
+            <div className="c-team-grid">
+              <article className="c-founder">
+                <h3>Fabio Rosa</h3>
+                <p>Especialista em Finanças Descentralizadas e mentor em DeFi, há mais de 8 anos no universo cripto. Ensino o que aplico, sem atalho e sem hype.</p>
+              </article>
+              <article className="c-founder">
+                <h3>Flávia Adão</h3>
+                <p>Consultora de estratégias DeFi não custodiais e soluções B2B. Você fala direto com quem desenha a estrutura, sem robô e sem intermediário: da triagem ao acompanhamento da operação, com a custódia sempre nas suas mãos.</p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
