@@ -9,3 +9,8 @@
 - Menu do site: `nav.chapter-menu` dentro de `client/src/pages/Home.tsx` (aberto pelo botão `.immersive-menu`), com `.menu-utility`, `.menu-divider` e a lista de capítulos.
 - Página externa de análise de carteira: https://walletscan-2ctfccst.manus.space — título "Cadach WalletScan — Inteligência de Carteiras DeFi" (diagnóstico somente leitura de carteiras EVM, risco DeFi, tokens, concentração e relatório Money Lego). Responde HTTP 200.
 - Publicação automática desligada (`publishing.auto_publish: false`); entregas via checkpoint.
+
+## Versão atual (13/12/2026)
+
+Landing clara estilo Mercury (commit do GitHub `c268973` + `60ff3b9`), sem os capítulos em scroll-snap. Seções: hero com painel "Conta global", dores, produtos (5, incluindo Caixa Tokenizado), como funciona, prova social, fundadora e CTA final. Menu: Produtos, Como funciona, Parceiros, Análise de carteira (WalletScan), Área da equipe (https://cadach.manus.space/) e Contato. O componente `FrictionStage.tsx` ficou sem uso (mantido no repositório).
+Ajustes feitos aqui: logo horizontal em azul-marinho (`client/public/cadach-logo-horizontal.png`, gerada a partir de `CADACH01.png`) no cabeçalho e rodapé, menu sem quebra de linha de 1440 a 960 px, e cabeçalho com largura máxima de 1340 px.

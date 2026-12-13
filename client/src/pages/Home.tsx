@@ -131,7 +131,7 @@ export default function Home() {
       <header className="c-header">
         <div className="c-wrap c-header-inner">
           <a href="#topo" className="c-brand" aria-label="Cadach Consultoria DeFi">
-            <img src="/CADACH01.png" alt="Cadach Consultoria DeFi" />
+            <img src="/cadach-logo-horizontal.png" alt="Cadach Consultoria DeFi" />
             <span>CONSULTORIA DEFI</span>
           </a>
           <nav className={`c-nav ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
@@ -330,7 +330,7 @@ export default function Home() {
           <div className="c-footer-grid">
             <div>
               <a href="#topo" className="c-brand" aria-label="Cadach Consultoria DeFi">
-                <img src="/CADACH01.png" alt="Cadach Consultoria DeFi" />
+                <img src="/cadach-logo-horizontal.png" alt="Cadach Consultoria DeFi" />
                 <span>CONSULTORIA DEFI</span>
               </a>
               <p>Infraestrutura financeira privada para empresas que movimentam volume, do Brasil ao global.</p>
