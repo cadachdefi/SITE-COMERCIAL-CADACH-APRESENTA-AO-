@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
+import { syncLeadToApollo } from "./apollo";
 import { createStrategicLead } from "./db";
 
 const strategicLeadInput = z.object({
@@ -37,6 +38,15 @@ export const appRouter = router({
         notes: input.notes || null,
         source: "site-triage",
       });
+
+      // O CRM é sincronizado em segundo plano para não atrasar a resposta ao cliente.
+      // O lead já está preservado no banco local mesmo se o Apollo estiver indisponível.
+      void syncLeadToApollo(input).then(apollo => {
+        if (!apollo.synced && apollo.error) {
+          console.warn("[Leads] Triagem registrada localmente; sincronização com o Apollo pendente.");
+        }
+      });
+
       return { success: true, persisted: result.persisted } as const;
     }),
   }),

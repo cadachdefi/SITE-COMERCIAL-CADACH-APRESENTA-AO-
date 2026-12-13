@@ -131,7 +131,7 @@ export default function Home() {
       <header className="c-header">
         <div className="c-wrap c-header-inner">
           <a href="#topo" className="c-brand" aria-label="Cadach Consultoria DeFi">
-            <img src="/cadach-logo-horizontal.png" alt="Cadach Consultoria DeFi" />
+            <img src="/cadach-logo-horizontal-light.png" alt="Cadach Consultoria DeFi" />
             <span>CONSULTORIA DEFI</span>
           </a>
           <nav className={`c-nav ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
@@ -326,7 +326,7 @@ export default function Home() {
           <div className="c-footer-grid">
             <div>
               <a href="#topo" className="c-brand" aria-label="Cadach Consultoria DeFi">
-                <img src="/cadach-logo-horizontal.png" alt="Cadach Consultoria DeFi" />
+                <img src="/cadach-logo-horizontal-light.png" alt="Cadach Consultoria DeFi" />
                 <span>CONSULTORIA DEFI</span>
               </a>
               <p>Infraestrutura financeira privada para empresas que movimentam volume, do Brasil ao global.</p>
@@ -427,6 +427,7 @@ export default function Home() {
                     <label>WhatsApp<input value={triage.phone} onChange={event => update("phone", event.target.value)} placeholder="(00) 00000-0000" /></label>
                     <label>Empresa <em>opcional</em><input value={triage.company} onChange={event => update("company", event.target.value)} placeholder="Nome da empresa" /></label>
                     <label>E-mail <em>opcional</em><input value={triage.email} onChange={event => update("email", event.target.value)} placeholder="voce@empresa.com" /></label>
+                    <p className="c-form-privacy">Seus dados são usados para avaliar esta triagem e retornar o contato, e ficam registrados no CRM da Cadach. O tratamento segue a LGPD.</p>
                   </div>
                 )}
                 <div className="c-modal-actions">
