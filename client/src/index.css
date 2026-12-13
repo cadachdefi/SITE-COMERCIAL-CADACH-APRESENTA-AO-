@@ -37,24 +37,20 @@ a { color: inherit; text-decoration: none; }
 /* Header */
 .c-header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(34, 49, 63, .97);
+  background: rgba(255, 255, 255, .92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  border-bottom: 1px solid var(--c-border);
 }
 .c-header-inner { display: flex; align-items: center; gap: 28px; min-height: 72px; }
 .c-brand { display: flex; align-items: center; gap: 12px; flex: none; }
 .c-brand img { width: auto; height: 34px; max-width: 190px; object-fit: contain; object-position: left center; }
-.c-brand span { color: #9fd3d8; font-size: 9px; font-weight: 700; letter-spacing: .22em; border-left: 1px solid rgba(255, 255, 255, .18); padding-left: 12px; }
+.c-brand span { color: var(--c-teal); font-size: 9px; font-weight: 700; letter-spacing: .22em; border-left: 1px solid var(--c-border); padding-left: 12px; }
 .c-nav { display: flex; gap: 18px; margin-left: auto; }
-.c-nav a { color: #dbe5ea; font-size: 14px; font-weight: 600; white-space: nowrap; transition: color .2s; }
-.c-nav a:hover { color: #7fd6dd; }
+.c-nav a { color: var(--c-navy-soft); font-size: 14px; font-weight: 600; white-space: nowrap; transition: color .2s; }
+.c-nav a:hover { color: var(--c-teal); }
 .c-header-ctas { display: flex; align-items: center; gap: 10px; margin-left: auto; }
 .c-nav + .c-header-ctas { margin-left: 0; }
-.c-menu-btn { display: none; color: #fff; padding: 8px; }
-.c-header .c-btn-ghost { color: #eaf1f4; }
-.c-header .c-btn-ghost:hover { color: #7fd6dd; }
-.c-header .c-btn-primary { background: #fff; color: #22313f; }
-.c-header .c-btn-primary:hover { background: #e6f4f5; color: #0a5f67; }
+.c-menu-btn { display: none; color: var(--c-navy); padding: 8px; }
 
 /* Buttons */
 .c-btn {
@@ -214,20 +210,19 @@ a { color: inherit; text-decoration: none; }
 .c-cta-center { justify-content: center; }
 
 /* Footer */
-.c-footer { border-top: 1px solid rgba(255, 255, 255, .08); padding: 64px 0 36px; background: #1d2a36; }
+.c-footer { border-top: 1px solid var(--c-border); padding: 64px 0 36px; background: #fff; }
 .c-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; }
-.c-footer-grid p { margin: 18px 0 0; color: #b9c7d1; font-size: 15px; line-height: 1.65; max-width: 320px; }
+.c-footer-grid p { margin: 18px 0 0; color: var(--c-muted); font-size: 15px; line-height: 1.65; max-width: 320px; }
 .c-footer nav, .c-footer-contact { display: flex; flex-direction: column; gap: 12px; }
-.c-footer nav b, .c-footer-contact b { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 4px; }
-.c-footer nav a, .c-footer-contact a { color: #c7d3db; font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
-.c-footer nav a:hover, .c-footer-contact a:hover { color: #7fd6dd; }
-.c-disclaimer { margin: 48px 0 0; color: #a7b7c2; font-size: 13px; line-height: 1.7; max-width: 860px; }
+.c-footer nav b, .c-footer-contact b { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-navy); margin-bottom: 4px; }
+.c-footer nav a, .c-footer-contact a { color: var(--c-muted); font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.c-footer nav a:hover, .c-footer-contact a:hover { color: var(--c-teal); }
+.c-disclaimer { margin: 48px 0 0; color: var(--c-muted); font-size: 13px; line-height: 1.7; max-width: 860px; }
 .c-footer-bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .14);
-  color: #a7b7c2; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--c-border);
+  color: var(--c-muted); font-size: 13px; font-weight: 600; letter-spacing: .04em;
 }
-.c-footer .c-brand span { color: #9fd3d8; border-left-color: rgba(255, 255, 255, .18); }
 
 /* Floating WhatsApp */
 .c-floating-whatsapp {
@@ -309,11 +304,10 @@ a { color: inherit; text-decoration: none; }
   .c-nav.open {
     display: flex; flex-direction: column; gap: 0;
     position: absolute; top: 72px; left: 0; right: 0;
-    background: #22313f; border-bottom: 1px solid rgba(255, 255, 255, .12);
-    padding: 10px 24px 18px; box-shadow: 0 18px 30px rgba(4, 12, 18, .28);
+    background: #fff; border-bottom: 1px solid var(--c-border);
+    padding: 10px 24px 18px; box-shadow: var(--c-shadow-sm);
   }
-  .c-nav.open a { color: #e6eef2; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 16px; }
-  .c-nav.open a:hover { color: #7fd6dd; }
+  .c-nav.open a { padding: 13px 0; border-bottom: 1px solid var(--c-border); font-size: 16px; }
   .c-nav.open a:last-child { border-bottom: 0; }
   .c-menu-btn { display: inline-flex; }
   .c-btn-ghost { display: none; }
