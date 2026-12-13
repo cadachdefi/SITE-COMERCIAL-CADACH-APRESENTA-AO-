@@ -130,7 +130,7 @@ h2 { font-size: clamp(45px, 6vw, 84px); line-height: .95; margin-bottom: 25px; }
 
 .chapter-intro { max-width: 410px; margin-bottom: 42px; }
 
-.layers { position: relative; max-width: 800px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.layers { position: relative; max-width: 1070px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 
 .layer-line { position: absolute; top: 46px; left: 32px; right: 32px; height: 1px; background: linear-gradient(90deg, transparent, #67d8e4, transparent); }
 
@@ -321,7 +321,7 @@ h2 { font-size: clamp(45px, 6vw, 84px); line-height: .95; margin-bottom: 25px; }
   .chapter-menu { right: 30px; gap: 11px; }
   .hero-object { min-height: 320px; transform: scale(.75); transform-origin: center top; margin-bottom: -70px; }
   .chapter-structure .chapter-inner { padding-top: 25px; }
-  .layers { max-width: 620px; }
+  .layers { max-width: 700px; grid-template-columns: repeat(3, 1fr); }
   .layer-card { min-height: 126px; }
   .movement-map { height: 310px; order: 2; }
   .chapter-movement .chapter-copy { order: 1; }
@@ -407,7 +407,7 @@ h2 { font-size: clamp(45px, 6vw, 84px); line-height: .95; margin-bottom: 25px; }
 
 .layer-card.selected { border-color: #67d8e4; background: rgba(23,71,79,.65); box-shadow: 0 0 24px rgba(103,216,228,.1); }
 
-.layer-detail { margin-top: 18px; padding: 20px 22px; max-width: 800px; border: 1px solid rgba(103,216,228,.32); background: linear-gradient(120deg, rgba(13,52,60,.78), rgba(2,12,15,.82)); box-shadow: 0 20px 60px rgba(0,0,0,.25); animation: detail-in .35s ease both; }
+.layer-detail { margin-top: 18px; padding: 20px 22px; max-width: 1070px; border: 1px solid rgba(103,216,228,.32); background: linear-gradient(120deg, rgba(13,52,60,.78), rgba(2,12,15,.82)); box-shadow: 0 20px 60px rgba(0,0,0,.25); animation: detail-in .35s ease both; }
 
 .layer-detail-label { color: #67d8e4; font-size: 8px; letter-spacing: .17em; }
 
@@ -642,7 +642,8 @@ h2 { font-size: clamp(45px, 6vw, 84px); line-height: .95; margin-bottom: 25px; }
 .hero-trust span { display: flex; align-items: center; gap: 6px; }
 .hero-trust svg { color: #67d8e4; }
 .founder-block { display: flex; align-items: center; gap: 22px; max-width: 710px; margin: 34px auto 0; padding-top: 22px; border-top: 1px solid rgba(103,216,228,.18); text-align: left; }
-.founder-block img { width: 92px; height: 92px; object-fit: cover; object-position: center 22%; border-radius: 50%; border: 1px solid rgba(103,216,228,.45); flex: none; }
+.founder-block img, .founder-block .founder-avatar { width: 92px; height: 92px; object-fit: cover; object-position: center 22%; border-radius: 50%; border: 1px solid rgba(103,216,228,.45); flex: none; }
+.founder-block .founder-avatar { display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, rgba(103,216,228,.28), rgba(3,14,17,.9)); color: #d8f6f9; font-family: "DM Serif Display", Georgia, serif; font-size: 28px; letter-spacing: .06em; }
 .founder-block p { margin: 8px 0 0; color: #a9c8cc; font-size: 13px; line-height: 1.65; }
 .founder-block strong { color: #e6f6f7; }
 .proof-block { max-width: 710px; margin: 30px auto 0; padding-top: 18px; border-top: 1px solid rgba(103,216,228,.18); }
@@ -655,4 +656,20 @@ h2 { font-size: clamp(45px, 6vw, 84px); line-height: .95; margin-bottom: 25px; }
   .proof-grid { grid-template-columns: 1fr; }
   .founder-block { flex-direction: column; text-align: center; }
   .hero-trust { gap: 10px; }
+}
+
+/* Etapa 05 mais longa: rolagem interna para manter o scroll-snap dos capítulos */
+.chapter-next { height: 100svh; min-height: 0; overflow-y: auto; align-items: flex-start; padding-bottom: 150px; scrollbar-width: thin; scrollbar-color: rgba(103,216,228,.4) transparent; }
+.chapter-next::-webkit-scrollbar { width: 4px; }
+.chapter-next::-webkit-scrollbar-thumb { background: rgba(103,216,228,.35); }
+.chapter-next { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 26px, #000 118px); mask-image: linear-gradient(to bottom, transparent 0, transparent 26px, #000 118px); }
+.chapter-next .next-inner { margin-top: auto; margin-bottom: auto; padding-top: 10px; }
+.chapter-next h2 { font-size: clamp(38px, 4.7vw, 68px); }
+.chapter-next .cta-message { margin-bottom: 30px; }
+@media (max-width: 600px) {
+  .chapter-next { padding-bottom: 130px; }
+  .chapter-next h2 { font-size: 37px; }
+  .chapter-next .cta-message { font-size: 11.5px; line-height: 1.6; }
+  .chapter-next .cta-message p { margin-bottom: 9px; }
+  .chapter-next .next-foot { gap: 8px 14px; margin-top: 22px; }
 }
