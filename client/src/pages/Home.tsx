@@ -95,6 +95,8 @@ function toggleValue(values: string[], value: string) { return values.includes(v
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cookies, setCookies] = useState<string | null>(() => localStorage.getItem("cadach-cookies"));
+  const decidirCookies = (valor: string) => { localStorage.setItem("cadach-cookies", valor); setCookies(valor); if (valor === "aceito") (window as any).__initApollo?.(); };
   const [triageOpen, setTriageOpen] = useState(false);
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
@@ -353,6 +355,7 @@ export default function Home() {
               <a href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>
             </div>
           </div>
+          <p className="c-disclaimer">Privacidade e cookies: este site usa cookies e ferramentas de análise de visitantes para entender quais empresas acessam nossas páginas e melhorar a experiência. Ao continuar navegando e aceitar os cookies, você concorda com esse uso, conforme a LGPD (Lei nº 13.709/2018). Você pode bloquear ou apagar os cookies nas configurações do seu navegador. Dúvidas sobre seus dados: contato@cadach.com.br.</p>
           <p className="c-disclaimer">A Cadach atua como consultoria e estruturação de operações. As informações desta página são institucionais e não constituem recomendação financeira individual, promessa de retorno ou garantia de aprovação de crédito. Condições, taxas, prazos e elegibilidade são avaliados caso a caso, sob consulta. A custódia dos recursos permanece sempre com o titular.</p>
           <div className="c-footer-bottom">
             <span>© CADACH / 2026</span>
@@ -361,6 +364,15 @@ export default function Home() {
         </div>
       </footer>
 
+            {cookies === null && (
+        <div className="c-cookie-banner" role="dialog" aria-label="Aviso de cookies">
+          <p>Usamos cookies e análise de visitantes para melhorar sua experiência e entender quais empresas acessam o site, conforme a LGPD.</p>
+          <div>
+            <button className="c-btn c-btn-ghost" onClick={() => decidirCookies("recusado")}>Recusar</button>
+            <button className="c-btn c-btn-primary" onClick={() => decidirCookies("aceito")}>Aceitar cookies</button>
+          </div>
+        </div>
+      )}
       <a className="c-floating-whatsapp" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer" aria-label="Falar com a Cadach pelo WhatsApp"><MessageCircle size={24} /></a>
 
       {triageOpen && (
