@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertStrategicLead, InsertUser, strategicLeads, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -70,5 +70,16 @@ export async function createStrategicLead(lead: InsertStrategicLead) {
   } catch (error) {
     console.error("[Database] Failed to persist strategic lead:", error);
     return { persisted: false };
+  }
+}
+
+export async function listStrategicLeads(limit = 200) {
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    return await db.select().from(strategicLeads).orderBy(desc(strategicLeads.createdAt)).limit(limit);
+  } catch (error) {
+    console.error("[Database] Failed to list strategic leads:", error);
+    return [];
   }
 }

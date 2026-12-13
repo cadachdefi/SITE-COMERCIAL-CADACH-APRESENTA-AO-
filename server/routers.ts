@@ -2,9 +2,9 @@ import { COOKIE_NAME } from "@shared/const";
 import { z } from "zod";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { adminProcedure, publicProcedure, router } from "./_core/trpc";
 import { syncLeadToApollo } from "./apollo";
-import { createStrategicLead } from "./db";
+import { createStrategicLead, listStrategicLeads } from "./db";
 
 const strategicLeadInput = z.object({
   name: z.string().min(2).max(160),
@@ -49,6 +49,7 @@ export const appRouter = router({
 
       return { success: true, persisted: result.persisted } as const;
     }),
+    list: adminProcedure.query(async () => listStrategicLeads()),
   }),
 });
 
