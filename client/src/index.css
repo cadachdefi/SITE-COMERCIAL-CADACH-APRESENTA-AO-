@@ -636,3 +636,23 @@ h2 { font-size: clamp(45px, 6vw, 84px); line-height: .95; margin-bottom: 25px; }
   .menu-feature-copy b { font-size: 9px; }
   .menu-feature-copy small { font-size: 9px; }
 }
+
+/* Melhorias 13/12/2026: direcao Mercury, fundadora, prova social, disclaimer */
+.hero-trust { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: #628b91; font-size: 8px; letter-spacing: .12em; }
+.hero-trust span { display: flex; align-items: center; gap: 6px; }
+.hero-trust svg { color: #67d8e4; }
+.founder-block { display: flex; align-items: center; gap: 22px; max-width: 710px; margin: 34px auto 0; padding-top: 22px; border-top: 1px solid rgba(103,216,228,.18); text-align: left; }
+.founder-block img { width: 92px; height: 92px; object-fit: cover; object-position: center 22%; border-radius: 50%; border: 1px solid rgba(103,216,228,.45); flex: none; }
+.founder-block p { margin: 8px 0 0; color: #a9c8cc; font-size: 13px; line-height: 1.65; }
+.founder-block strong { color: #e6f6f7; }
+.proof-block { max-width: 710px; margin: 30px auto 0; padding-top: 18px; border-top: 1px solid rgba(103,216,228,.18); }
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.proof-card { border: 1px dashed rgba(103,216,228,.35); border-radius: 14px; padding: 16px; text-align: left; background: rgba(103,216,228,.04); }
+.proof-card p { margin: 0 0 10px; color: #a9c8cc; font-size: 12px; line-height: 1.6; }
+.proof-card small { color: #628b91; font-size: 8px; letter-spacing: .12em; }
+.legal-disclaimer { max-width: 710px; margin: 16px auto 0; color: #628b91; font-size: 10px; line-height: 1.7; text-align: center; }
+@media (max-width: 600px) {
+  .proof-grid { grid-template-columns: 1fr; }
+  .founder-block { flex-direction: column; text-align: center; }
+  .hero-trust { gap: 10px; }
+}
