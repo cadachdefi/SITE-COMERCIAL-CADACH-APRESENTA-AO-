@@ -198,6 +198,18 @@ a { color: inherit; text-decoration: none; }
 .c-founder h3 { margin: 14px 0 0; font-size: 28px; letter-spacing: -.01em; }
 .c-founder p { margin: 14px 0 0; color: var(--c-muted); font-size: 17px; line-height: 1.7; }
 
+/* Presentation video — centered, before final CTA */
+.c-video-inner { text-align: center; }
+.c-video-inner h2, .c-video-inner .c-lead { margin-left: auto; margin-right: auto; }
+.c-video-frame {
+  margin: 44px auto 0; max-width: 380px;
+  border-radius: 28px; overflow: hidden;
+  border: 1px solid var(--c-border);
+  box-shadow: var(--c-shadow);
+  background: #04101f;
+}
+.c-video-frame video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+
 /* Final CTA */
 .c-cta-final {
   padding: 96px 0; text-align: center;

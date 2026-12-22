@@ -312,6 +312,25 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="apresentacao" className="c-section c-video-section">
+        <div className="c-wrap c-video-inner">
+          <span className="c-kicker">APRESENTAÇÃO</span>
+          <h2>Prefere assistir a ler? A Cadach inteira em menos de 3 minutos.</h2>
+          <p className="c-lead">Dores, as cinco estruturas, como funciona e quem está por trás — num vídeo só. Depois dele, é só fazer a triagem ou chamar no WhatsApp.</p>
+          <div className="c-video-frame">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster="/videos/apresentacao-cadach.jpg"
+              aria-label="Vídeo de apresentação da Cadach: dores, soluções, como funciona e equipe"
+            >
+              <source src="/videos/apresentacao-cadach.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
       <section id="contato" className="c-cta-final">
         <div className="c-wrap c-cta-inner">
           <h2>Seu negócio merece uma infraestrutura, não um improviso.</h2>
