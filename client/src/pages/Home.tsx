@@ -315,7 +315,7 @@ export default function Home() {
       <section id="apresentacao" className="c-section c-video-section">
         <div className="c-wrap c-video-inner">
           <span className="c-kicker">APRESENTAÇÃO</span>
-          <h2>Prefere assistir a ler? A Cadach inteira em menos de 3 minutos.</h2>
+          <h2>A Cadach inteira em menos de 3 minutos</h2>
           <p className="c-lead">Dores, as cinco estruturas, como funciona e quem está por trás — num vídeo só. Depois dele, é só fazer a triagem ou chamar no WhatsApp.</p>
           <div className="c-video-frame">
             <video
