@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -95,6 +95,20 @@ function toggleValue(values: string[], value: string) { return values.includes(v
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
   const [cookies, setCookies] = useState<string | null>(() => localStorage.getItem("cadach-cookies"));
   const decidirCookies = (valor: string) => { localStorage.setItem("cadach-cookies", valor); setCookies(valor); if (valor === "aceito") (window as any).__initApollo?.(); };
   const [triageOpen, setTriageOpen] = useState(false);
@@ -130,29 +144,29 @@ export default function Home() {
 
   return (
     <main className="c-site">
-      <header className="c-header">
+      <header className="c-header" ref={headerRef}>
         <div className="c-wrap c-header-inner">
           <a href="#topo" className="c-brand" aria-label="Cadach Consultoria DeFi">
             <img src="/cadach-logo-horizontal-gray.png" alt="Cadach Consultoria DeFi" />
             <span>CONSULTORIA DEFI</span>
           </a>
-          <nav className={`c-nav ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
-            <a href="#produtos" onClick={() => setMenuOpen(false)}>Produtos</a>
-            <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
-            <a href="#parceiros" onClick={() => setMenuOpen(false)}>Parceiros</a>
-            <a href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Análise de carteira</a>
-            <a href="https://cadach.manus.space/" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Área da equipe</a>
-            <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
-            <a className="c-nav-account" href="/conta-pf" onClick={() => setMenuOpen(false)}>Abertura de conta protegida</a>
-          </nav>
           <div className="c-header-ctas">
+            <a className="c-btn c-btn-ghost c-wallet-btn" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer">Análise de carteira</a>
             <a className="c-btn c-btn-outline c-account-btn" href="/conta-pf">Abertura de conta protegida</a>
-            <a className="c-btn c-btn-ghost" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer">Falar com a Cadach</a>
-            <button className="c-btn c-btn-primary" onClick={openTriage}>Iniciar triagem</button>
-            <button className="c-menu-btn" onClick={() => setMenuOpen(current => !current)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>
+            <button className="c-btn c-btn-primary c-triage-btn" onClick={openTriage}>Iniciar triagem</button>
+            <button className="c-menu-btn" onClick={() => setMenuOpen(current => !current)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-haspopup="true">
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
+          <nav className={`c-nav ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
+            <a className="c-nav-mobile-only" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Análise de carteira</a>
+            <button className="c-nav-mobile-only" onClick={openTriage}>Iniciar triagem</button>
+            <a href="#produtos" onClick={() => setMenuOpen(false)}>Produtos</a>
+            <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
+            <a href="#parceiros" onClick={() => setMenuOpen(false)}>Parceiros</a>
+            <a href="https://cadach.manus.space/" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Área da equipe</a>
+            <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
+          </nav>
         </div>
       </header>
 
