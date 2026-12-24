@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { LockKeyhole, Mail, MessageCircle, Search, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Clock3, Copy, LockKeyhole, Mail, MessageCircle, Search, Send, ShieldCheck } from "lucide-react";
+import { buildPaidNoticeText, extractRegistrationCode, gmailComposeUrl, isPaidNoticeSent } from "@shared/paidNotice";
 import { trpc } from "@/lib/trpc";
 import { startLogin } from "@/const";
 
@@ -29,6 +30,18 @@ export default function Leads() {
   const [search, setSearch] = useState("");
   const me = trpc.auth.me.useQuery();
   const leads = trpc.leads.list.useQuery(undefined, { enabled: !!me.data, retry: false });
+  const utils = trpc.useUtils();
+  const [copiedId, setCopiedId] = useState<number | null>(null);
+  const markEmailSent = trpc.leads.markEmailSent.useMutation({
+    onSuccess: () => utils.leads.list.invalidate(),
+  });
+
+  const copyEmailText = async (leadId: number, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(leadId);
+    } catch { /* clipboard indisponível */ }
+  };
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -50,8 +63,8 @@ export default function Leads() {
           <span className="c-badge"><ShieldCheck size={13} /> ÁREA DA EQUIPE</span>
         </header>
 
-        <h1>Leads da triagem</h1>
-        <p className="c-leads-sub">Registros enviados pelo formulário de triagem estratégica do site.</p>
+        <h1>Leads e pré-cadastros</h1>
+        <p className="c-leads-sub">Triagem do site e abertura de contas: quem clicou em “Já paguei” aparece como aguardando conferência, com o e-mail pronto para enviar pelo Gmail.</p>
 
         {me.isLoading && <p className="c-leads-empty">Verificando acesso…</p>}
 
@@ -102,6 +115,42 @@ export default function Leads() {
                     <a className="c-btn c-btn-primary" href={whatsappLink(lead.phone)} target="_blank" rel="noreferrer"><MessageCircle size={15} /> {lead.phone}</a>
                     {lead.email && <a className="c-btn c-btn-outline" href={`mailto:${lead.email}`}><Mail size={15} /> {lead.email}</a>}
                   </div>
+                  {lead.source === "conta-pf-pago" && (() => {
+                    const code = extractRegistrationCode(lead.notes) ?? "sem código";
+                    const sent = isPaidNoticeSent(lead.notes);
+                    const emailInput = { name: lead.name, email: lead.email ?? "", code };
+                    return (
+                      <div className="c-leads-paid">
+                        <p className="c-leads-paid-status">
+                          <Clock3 size={15} /> Aguardando conferência · código <b>{code}</b>
+                          {sent && <span className="c-leads-sent-badge"><CheckCircle2 size={13} /> E-mail enviado</span>}
+                        </p>
+                        {!sent && (
+                          <div className="c-leads-actions">
+                            {lead.email && (
+                              <a className="c-btn c-btn-primary" href={gmailComposeUrl(emailInput)} target="_blank" rel="noreferrer">
+                                <Send size={15} /> Enviar e-mail
+                              </a>
+                            )}
+                            <button type="button" className="c-btn c-btn-outline" onClick={() => copyEmailText(lead.id, buildPaidNoticeText(emailInput))}>
+                              <Copy size={15} /> {copiedId === lead.id ? "Texto copiado" : "Copiar texto"}
+                            </button>
+                            <button
+                              type="button"
+                              className="c-btn c-btn-outline"
+                              disabled={markEmailSent.isPending}
+                              onClick={() => markEmailSent.mutate({ id: lead.id })}
+                            >
+                              <CheckCircle2 size={15} /> Marcar e-mail enviado
+                            </button>
+                          </div>
+                        )}
+                        {markEmailSent.isError && markEmailSent.variables?.id === lead.id && (
+                          <p className="c-leads-paid-error">Não consegui marcar agora. Tente de novo.</p>
+                        )}
+                      </div>
+                    );
+                  })()}
                   {asList(lead.pains).length > 0 && <p><b>Dores:</b> {asList(lead.pains).join(", ")}</p>}
                   {asList(lead.interests).length > 0 && <p><b>Interesses:</b> {asList(lead.interests).join(", ")}</p>}
                   {lead.timing && <p><b>Melhor horário:</b> {lead.timing}</p>}

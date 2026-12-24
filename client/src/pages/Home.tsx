@@ -143,8 +143,10 @@ export default function Home() {
             <a href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Análise de carteira</a>
             <a href="https://cadach.manus.space/" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Área da equipe</a>
             <a href="#contato" onClick={() => setMenuOpen(false)}>Contato</a>
+            <a className="c-nav-account" href="/conta-pf" onClick={() => setMenuOpen(false)}>Abertura de conta protegida</a>
           </nav>
           <div className="c-header-ctas">
+            <a className="c-btn c-btn-outline c-account-btn" href="/conta-pf">Abertura de conta protegida</a>
             <a className="c-btn c-btn-ghost" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer">Falar com a Cadach</a>
             <button className="c-btn c-btn-primary" onClick={openTriage}>Iniciar triagem</button>
             <button className="c-menu-btn" onClick={() => setMenuOpen(current => !current)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>

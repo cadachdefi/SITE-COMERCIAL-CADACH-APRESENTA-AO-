@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, like } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertStrategicLead, InsertUser, strategicLeads, users } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -63,13 +63,56 @@ export async function getUserByOpenId(openId: string) {
 
 export async function createStrategicLead(lead: InsertStrategicLead) {
   const db = await getDb();
-  if (!db) return { persisted: false };
+  if (!db) return { persisted: false, id: null as number | null };
   try {
-    await db.insert(strategicLeads).values(lead);
-    return { persisted: true };
+    const [result] = await db.insert(strategicLeads).values(lead);
+    const insertId = (result as { insertId?: number } | undefined)?.insertId;
+    return { persisted: true, id: typeof insertId === "number" && insertId > 0 ? insertId : null };
   } catch (error) {
     console.error("[Database] Failed to persist strategic lead:", error);
-    return { persisted: false };
+    return { persisted: false, id: null as number | null };
+  }
+}
+
+export async function updateStrategicLeadNotes(id: number, notes: string) {
+  const db = await getDb();
+  if (!db) return false;
+  try {
+    await db.update(strategicLeads).set({ notes }).where(eq(strategicLeads.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to update strategic lead notes:", error);
+    return false;
+  }
+}
+
+/** Lead "conta-pf-pago" já gravado para o código, se houver (dedupe sem migração). */
+export async function findPaidNoticeLead(code: string) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const rows = await db
+      .select()
+      .from(strategicLeads)
+      .where(and(eq(strategicLeads.source, "conta-pf-pago"), like(strategicLeads.notes, `%${code}%`)))
+      .orderBy(desc(strategicLeads.createdAt))
+      .limit(1);
+    return rows[0] ?? null;
+  } catch (error) {
+    console.error("[Database] Failed to look up paid notice lead:", error);
+    return null;
+  }
+}
+
+export async function getStrategicLeadById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const rows = await db.select().from(strategicLeads).where(eq(strategicLeads.id, id)).limit(1);
+    return rows[0] ?? null;
+  } catch (error) {
+    console.error("[Database] Failed to get strategic lead:", error);
+    return null;
   }
 }
 
