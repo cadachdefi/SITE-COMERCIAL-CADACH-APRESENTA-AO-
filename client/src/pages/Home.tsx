@@ -153,14 +153,13 @@ export default function Home() {
           <div className="c-header-ctas">
             <a className="c-btn c-btn-ghost c-wallet-btn" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer">Análise de carteira</a>
             <a className="c-btn c-btn-outline c-account-btn" href="/conta-pf">Abertura de conta protegida</a>
-            <button className="c-btn c-btn-primary c-triage-btn" onClick={openTriage}>Iniciar triagem</button>
             <button className="c-menu-btn" onClick={() => setMenuOpen(current => !current)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-haspopup="true">
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
           <nav className={`c-nav ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
             <a className="c-nav-mobile-only" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Análise de carteira</a>
-            <button className="c-nav-mobile-only" onClick={openTriage}>Iniciar triagem</button>
+            <button onClick={openTriage}>Iniciar triagem</button>
             <a href="#produtos" onClick={() => setMenuOpen(false)}>Produtos</a>
             <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
             <a href="#parceiros" onClick={() => setMenuOpen(false)}>Parceiros</a>
@@ -176,10 +175,6 @@ export default function Home() {
             <span className="c-badge">CONSULTORIA DEFI · INFRAESTRUTURA FINANCEIRA PRIVADA</span>
             <h1>Sua empresa no controle do próprio dinheiro.</h1>
             <p>Movimentar sem bloqueio automático de banco, transformar imóvel em crédito e investir sem entregar a custódia a ninguém. Consultoria e estruturação para empresas que movimentam volume, do Brasil ao global.</p>
-            <div className="c-hero-ctas">
-              <button className="c-btn c-btn-primary c-btn-lg" onClick={openTriage}>Iniciar triagem estratégica <ArrowRight size={17} /></button>
-              <a className="c-btn c-btn-outline c-btn-lg" href="https://wa.me/5537999927589" target="_blank" rel="noreferrer"><MessageCircle size={17} /> Falar no WhatsApp</a>
-            </div>
             <div className="c-trust-line">
               <span><ShieldCheck size={15} /> Sem custódia dos ativos</span>
               <span><Globe2 size={15} /> IBAN · SWIFT · Pix · USDT</span>
