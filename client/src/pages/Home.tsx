@@ -152,6 +152,7 @@ export default function Home() {
           </a>
           <div className="c-header-ctas">
             <a className="c-btn c-btn-ghost c-wallet-btn" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer">Análise de carteira</a>
+            <a className="c-btn c-btn-ghost c-wallet-btn" href="/consultoria">Consultoria</a>
             <a className="c-btn c-btn-outline c-account-btn" href="/conta-pf">Abertura de conta protegida</a>
             <button className="c-menu-btn" onClick={() => setMenuOpen(current => !current)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-haspopup="true">
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -160,6 +161,7 @@ export default function Home() {
           <nav className={`c-nav ${menuOpen ? "open" : ""}`} aria-label="Navegação principal">
             <a className="c-nav-mobile-only" href="https://walletscan-2ctfccst.manus.space" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Análise de carteira</a>
             <button onClick={openTriage}>Iniciar triagem</button>
+            <a href="/consultoria" onClick={() => setMenuOpen(false)}>Consultoria</a>
             <a href="#produtos" onClick={() => setMenuOpen(false)}>Produtos</a>
             <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Como funciona</a>
             <a href="#parceiros" onClick={() => setMenuOpen(false)}>Parceiros</a>
