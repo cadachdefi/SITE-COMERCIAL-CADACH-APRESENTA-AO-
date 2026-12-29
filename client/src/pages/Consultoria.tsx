@@ -19,7 +19,7 @@ import { trpc } from "@/lib/trpc";
 // A implementação é orçada à parte, depois do diagnóstico.
 
 const PIX_COPIA_E_COLA =
-  "00020126580014br.gov.bcb.pix013647304285-82d1-4d7d-9f74-67572d9fc5245204000053039865406297.005802BR5925Capital Global Assets Ltd6008Curitiba62290525pixstaticf771057b0331123d6304194B";
+  "00020126360014br.gov.bcb.pix0114564191690001355204000053039865406297.005802BR5923CADACH CONSULTORIA LTDA6006BAMBUI6229052501a2c1cf52f173af9099e884c630435D9";
 const SUPPORT_EMAIL = "cadach.defi@gmail.com";
 
 const FRENTES = [
@@ -413,13 +413,12 @@ export default function Consultoria() {
 
             <div className="cns-alert" role="note">
               <Landmark size={18} style={{ verticalAlign: "-3px", marginRight: 7 }} />
-              No seu banco, o recebedor aparece como <b>Capital Global Assets Ltd</b>, parceira da
-              operação — não aparece Cadach nem Flávia. Confira o valor de <b>R$ 297,00</b> antes
-              de confirmar o pagamento.
+              No seu banco, o recebedor aparece como <b>CADACH CONSULTORIA LTDA</b>. Confira o
+              nome e o valor de <b>R$ 297,00</b> antes de confirmar o pagamento.
             </div>
 
             <figure className="cns-qr">
-              <img src="/pix-diagnostico-consultoria-297.svg" alt="QR Code Pix de R$ 297,00 para Capital Global Assets Ltd" />
+              <img src="/pix-diagnostico-consultoria-297.svg" alt="QR Code Pix de R$ 297,00 para Cadach Consultoria Ltda" />
               <figcaption>
                 <QrCode size={15} style={{ verticalAlign: "-2px", marginRight: 6 }} />
                 Aponte a câmera do seu banco ou use o Pix copia e cola abaixo.
@@ -507,8 +506,8 @@ export default function Consultoria() {
             <p>Os R$ 297 do diagnóstico são abatidos integralmente do valor da implementação, se você contratar em até 30 dias. A implementação é orçada à parte, depois do diagnóstico.</p>
           </article>
           <article>
-            <b>Por que o recebedor do Pix não é a Cadach?</b>
-            <p>O Pix do diagnóstico é emitido pela parceira da operação e aparece no seu banco como Capital Global Assets Ltd, de Curitiba, no valor fixo de R$ 297,00. Confira nome e valor antes de confirmar.</p>
+            <b>Para quem vai o Pix do diagnóstico?</b>
+            <p>Direto para a Cadach Consultoria Ltda, no valor fixo de R$ 297,00. Confira nome e valor no seu banco antes de confirmar.</p>
           </article>
         </section>
 
