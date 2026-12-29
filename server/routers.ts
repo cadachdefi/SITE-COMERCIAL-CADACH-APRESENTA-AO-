@@ -23,7 +23,7 @@ const strategicLeadInput = z.object({
   interests: z.array(z.string().min(1).max(120)).min(1).max(10),
   timing: z.string().max(80).optional(),
   notes: z.string().max(2000).optional(),
-  source: z.enum(["site-triage", "conta-pf", "conta-pf-pago"]).optional(),
+  source: z.enum(["site-triage", "conta-pf", "conta-pf-pago", "consultoria", "consultoria-pago"]).optional(),
 });
 
 export const appRouter = router({
