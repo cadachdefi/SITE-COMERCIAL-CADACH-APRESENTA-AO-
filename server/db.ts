@@ -86,6 +86,18 @@ export async function updateStrategicLeadNotes(id: number, notes: string) {
   }
 }
 
+export async function deleteStrategicLead(id: number) {
+  const db = await getDb();
+  if (!db) return false;
+  try {
+    await db.delete(strategicLeads).where(eq(strategicLeads.id, id));
+    return true;
+  } catch (error) {
+    console.error("[Database] Failed to delete strategic lead:", error);
+    return false;
+  }
+}
+
 /** Lead "conta-pf-pago" já gravado para o código, se houver (dedupe sem migração). */
 export async function findPaidNoticeLead(code: string) {
   const db = await getDb();

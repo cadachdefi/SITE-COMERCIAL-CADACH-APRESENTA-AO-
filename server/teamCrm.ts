@@ -9,7 +9,7 @@ import {
   PAID_NOTICE_SUBJECT,
 } from "@shared/paidNotice";
 import type { StrategicLead } from "../drizzle/schema";
-import { getStrategicLeadById, listStrategicLeads, updateStrategicLeadNotes } from "./db";
+import { deleteStrategicLead, getStrategicLeadById, listStrategicLeads, updateStrategicLeadNotes } from "./db";
 
 /**
  * Ponte segura site -> CRM da Área da equipe (cadach.manus.space).
@@ -120,7 +120,7 @@ function teamCors(req: Request, res: Response, next: NextFunction) {
   if (req.headers.origin === TEAM_CRM_ORIGIN) {
     res.set("Access-Control-Allow-Origin", TEAM_CRM_ORIGIN);
     res.set("Vary", "Origin");
-    res.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.set("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
     res.set("Access-Control-Allow-Headers", "Authorization, Content-Type");
     res.set("Access-Control-Max-Age", "86400");
   }
@@ -153,6 +153,25 @@ export function registerTeamCrmRoutes(app: Express) {
     const limit = Number.isInteger(requested) && requested > 0 ? Math.min(requested, 200) : 200;
     const leads = await listStrategicLeads(limit);
     res.json({ leads: leads.map(serializeTeamLead) });
+  });
+
+  app.delete("/api/team/leads/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      res.status(400).json({ error: "Id de lead inválido." });
+      return;
+    }
+    const lead = await getStrategicLeadById(id);
+    if (!lead) {
+      res.status(404).json({ error: "Lead não encontrado." });
+      return;
+    }
+    const deleted = await deleteStrategicLead(id);
+    if (!deleted) {
+      res.status(500).json({ error: "Não consegui excluir o lead." });
+      return;
+    }
+    res.json({ success: true, deletedId: id });
   });
 
   app.post("/api/team/leads/:id/mark-email-sent", async (req, res) => {
