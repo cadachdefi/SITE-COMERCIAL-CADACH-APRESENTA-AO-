@@ -177,6 +177,9 @@ export default function Home() {
             <span className="c-badge">CONSULTORIA DEFI · INFRAESTRUTURA FINANCEIRA PRIVADA</span>
             <h1>Sua empresa no controle do próprio dinheiro.</h1>
             <p>Movimentar sem bloqueio automático de banco, transformar imóvel em crédito e investir sem entregar a custódia a ninguém. Consultoria e estruturação para empresas que movimentam volume, do Brasil ao global.</p>
+            <div className="c-hero-ctas">
+              <button className="c-btn c-btn-primary c-btn-lg" onClick={openTriage}>Iniciar triagem estratégica <ArrowRight size={17} /></button>
+            </div>
             <div className="c-trust-line">
               <span><ShieldCheck size={15} /> Sem custódia dos ativos</span>
               <span><Globe2 size={15} /> IBAN · SWIFT · Pix · USDT</span>
