@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -113,6 +113,16 @@ export default function ContaPf() {
   const [code, setCode] = useState("");
   const [copied, setCopied] = useState(false);
   const leadMutation = trpc.leads.submit.useMutation();
+  const cardRef = useRef<HTMLElement | null>(null);
+  const previousStep = useRef(step);
+
+  // Ao avançar de etapa, fica no cartão da etapa nova (Pix / Obrigado),
+  // sem voltar para o início da página.
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [step]);
 
   const promoActive = useMemo(() => new Date() < PROMO_END, []);
 
@@ -155,8 +165,7 @@ export default function ContaPf() {
     }
     setCode(registrationCode);
     setStep("payment");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+    };
 
   const copyPix = async () => {
     try {
@@ -198,7 +207,6 @@ export default function ContaPf() {
       return;
     }
     setStep("done");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -318,7 +326,7 @@ export default function ContaPf() {
             </p>
           </section>
         ) : step === "form" ? (
-          <section className="cpf-card" aria-label="Pré-cadastro">
+          <section ref={cardRef} className="cpf-card" aria-label="Pré-cadastro" style={{ scrollMarginTop: 16 }}>
             <h2>Primeiro, seu pré-cadastro</h2>
             <p>
               Preencha nome, e-mail e telefone. Na tela seguinte aparece o Pix de R$ 54,00. Com o
@@ -446,14 +454,14 @@ export default function ContaPf() {
             </ol>
           </section>
         ) : step === "done" ? (
-          <section className="cpf-card" aria-label="Aviso registrado" style={{ textAlign: "center" }}>
+          <section ref={cardRef} className="cpf-card" aria-label="Aviso registrado" style={{ textAlign: "center", scrollMarginTop: 16 }}>
             <h2>Obrigado! Entraremos em contato.</h2>
             <p className="cpf-support">
               Suporte da Cadach: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
             </p>
           </section>
         ) : (
-          <section className="cpf-card" aria-label="Pagamento via Pix">
+          <section ref={cardRef} className="cpf-card" aria-label="Pagamento via Pix" style={{ scrollMarginTop: 16 }}>
             <h2>Agora, o Pix de R$ 54,00</h2>
             <p>
               Pré-cadastro registrado para <b>{name.trim()}</b>. Pague com o mesmo nome do
