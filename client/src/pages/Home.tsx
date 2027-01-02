@@ -125,10 +125,8 @@ export default function Home() {
   const whatsappLink = useMemo(() => `https://wa.me/5537999927589?text=${encodeURIComponent(`Olá, equipe Cadach. Concluí a triagem estratégica. Perfil: ${summary.profile}. Dores: ${summary.pains}. Soluções de interesse: ${summary.interests}. Meu nome: ${triage.name || "não informado"}. Empresa: ${triage.company || "não informada"}.`)}`, [summary, triage]);
   const update = <K extends keyof TriageState>(key: K, value: TriageState[K]) => setTriage(current => ({ ...current, [key]: value }));
   const openTriage = () => {
-    setTriageOpen(true);
-    setSubmitted(false);
-    setStep(1);
     setMenuOpen(false);
+    window.open("https://links.btgpactual.com/PLa7lGomRaLKqVw", "_blank", "noopener,noreferrer");
   };
   const goNext = () => {
     if (step === 1 && !triage.profile) return toast.error("Escolha o perfil que representa sua operação.");
